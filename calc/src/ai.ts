@@ -939,8 +939,8 @@ export function generateMoveDist(damageResults: any[], aiOptions: {[key: string]
             }
         }
 
-        // considers explosion + self-destruct as not halving defense when checking damage roll
-        if (move.move.name == "Explosion" || move.move.name == "Self-Destruct") {
+        // considers explosion, self-destruct, and misty explosion as not halving defenses when checking damage roll
+        if (move.move.name == "Explosion" || move.move.name == "Self-Destruct" || move.move.name == "Misty Explosion") {
             playerDamageRoll = Math.trunc(playerDamageRoll * .5)
         }
 
