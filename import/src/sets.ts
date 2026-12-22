@@ -91,7 +91,8 @@ export async function importSets(dir: string) {
       await importSetsForPokemon(pokemon, gen, setsByPokemon);
       let sets = setsByPokemon[pokemon];
       // If we can't find any sets for Gen 9 yet, just copy the Gen 8 sets instead...
-      if (!sets && gen === 9) {
+      // shortcut: @smogon/sets' GenerationNum type predates Gen 9; cast until the package updates
+      if (!sets && (gen as number) === 9) {
         await importSetsForPokemon(pokemon, 8, setsByPokemon);
         sets = setsByPokemon[pokemon];
       }
@@ -144,7 +145,7 @@ async function importSetsForPokemon(
       const eligible =
         (gen <= 3 && format === 'UU') ||
         (gen >= 2 && gen <= 4 && format === 'NU') ||
-        (gen === 9 && USAGE.includes(format));
+        ((gen as number) === 9 && USAGE.includes(format));
 
       if (!eligible) continue;
 

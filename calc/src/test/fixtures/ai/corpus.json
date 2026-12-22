@@ -873,6 +873,4027 @@
         0.38085937500000006,
         0.23593750000000002
       ]
+    },
+    {
+      "name": "f1_sucker_1hp_opt_off",
+      "label": "AI Bisharp at 1 HP vs faster Zeraora (best player roll 82, suckerPunchAiOpt off): the 1-HP AI is dead to player, so priority Sucker Punch takes the +11 desperation bonus and dominates.",
+      "attacker": {
+        "species": "Bisharp",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Sucker Punch",
+          "Iron Head",
+          "Knock Off",
+          "Swords Dance"
+        ],
+        "curHP": 1
+      },
+      "defender": {
+        "species": "Zeraora",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Plasma Fists",
+          "Volt Switch",
+          "Snarl",
+          "Fake Out"
+        ]
+      },
+      "field": {
+        "weather": "",
+        "terrain": ""
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "f1_sucker_1hp_opt_on",
+      "label": "Same as f1_sucker_1hp_opt_off but suckerPunchAiOpt on: Sucker Punch additionally gets -20 at 50% rate, so its share drops (1.0 -> ~0.5) versus the paired off case.",
+      "attacker": {
+        "species": "Bisharp",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Sucker Punch",
+          "Iron Head",
+          "Knock Off",
+          "Swords Dance"
+        ],
+        "curHP": 1
+      },
+      "defender": {
+        "species": "Zeraora",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Plasma Fists",
+          "Volt Switch",
+          "Snarl",
+          "Fake Out"
+        ]
+      },
+      "field": {
+        "weather": "",
+        "terrain": ""
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": true,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        0.5,
+        0.201171875,
+        0.298828125,
+        0
+      ]
+    },
+    {
+      "name": "f1_sucker_full_hp_opt_off",
+      "label": "AI Bisharp at full HP vs faster Zeraora (best player roll 82 < 140 HP), suckerPunchAiOpt off: no death pressure, so the +11 desperation bonus disappears (Sucker Punch 1.0 -> 0.84, kept only as the plain HD move) and Swords Dance is downweighted to +1 by the 2HKO penalty versus the 1-HP pair.",
+      "attacker": {
+        "species": "Bisharp",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Sucker Punch",
+          "Iron Head",
+          "Knock Off",
+          "Swords Dance"
+        ]
+      },
+      "defender": {
+        "species": "Zeraora",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Plasma Fists",
+          "Volt Switch",
+          "Snarl",
+          "Fake Out"
+        ]
+      },
+      "field": {
+        "weather": "",
+        "terrain": ""
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        0.83984375,
+        0,
+        0.16015625,
+        0
+      ]
+    },
+    {
+      "name": "f2_ohko_available",
+      "label": "AI Garchomp vs frail Rattata (105 HP): Earthquake (max roll 201) is the only killing move, so it carries HD+6 (kill bonus, AI faster) at the score level; the final distribution stays Earthquake-1.0 because the killer is the sole HD move (contrast is score-level, enforcement lives in the multi-kill tie).",
+      "attacker": {
+        "species": "Garchomp",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Earthquake",
+          "Fire Fang",
+          "Rock Tomb",
+          "Mud-Slap"
+        ]
+      },
+      "defender": {
+        "species": "Rattata",
+        "level": 50,
+        "nature": "Hardy",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Tackle",
+          "Quick Attack",
+          "Bite",
+          "Tail Whip"
+        ]
+      },
+      "field": {
+        "weather": "",
+        "terrain": ""
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "f2_ohko_multi_kill_tie",
+      "label": "AI Garchomp vs Rattata with Earthquake/Dragon Claw/Stone Edge all killing (201/160/134 vs 105 HP): all three tie at the +6 kill bonus and the distribution splits three ways.",
+      "attacker": {
+        "species": "Garchomp",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Earthquake",
+          "Dragon Claw",
+          "Stone Edge",
+          "Fire Fang"
+        ]
+      },
+      "defender": {
+        "species": "Rattata",
+        "level": 50,
+        "nature": "Hardy",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Tackle",
+          "Quick Attack",
+          "Bite",
+          "Tail Whip"
+        ]
+      },
+      "field": {
+        "weather": "",
+        "terrain": ""
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        0.33333333333333354,
+        0.33333333333333354,
+        0.33333333333333354,
+        0
+      ]
+    },
+    {
+      "name": "f2_ohko_not_available",
+      "label": "AI Garchomp vs bulky Umbreon (170 HP, best AI roll 85): nothing kills, so Earthquake carries only HD+0 (6/8) where the paired available case carries HD+6 (12/14) - the final distributions coincide at Earthquake-1.0, the kill-bonus difference is score-level.",
+      "attacker": {
+        "species": "Garchomp",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Earthquake",
+          "Fire Fang",
+          "Rock Tomb",
+          "Mud-Slap"
+        ]
+      },
+      "defender": {
+        "species": "Umbreon",
+        "level": 50,
+        "nature": "Hardy",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Payback",
+          "Snarl",
+          "Feint Attack",
+          "Toxic"
+        ]
+      },
+      "field": {
+        "weather": "",
+        "terrain": ""
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "f2_kill_not_highest_priority",
+      "label": "AI Orbeetle slower than Raboot (50 HP): Psychic kills from the top rolls (+3 slower-kill, 9/11) but Trick Room gets +10 (AI slower), so the killing move is outranked by setup and not clicked.",
+      "attacker": {
+        "species": "Orbeetle",
+        "level": 50,
+        "nature": "Modest",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Trick Room",
+          "Psychic",
+          "Bug Buzz",
+          "Psybeam"
+        ]
+      },
+      "defender": {
+        "species": "Raboot",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Ember",
+          "Headbutt",
+          "Double Kick",
+          "Sunny Day"
+        ],
+        "curHP": 50
+      },
+      "field": {
+        "weather": "",
+        "terrain": ""
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        0.6400000000000001,
+        0.18000000000000005,
+        0,
+        0.18000000000000005
+      ]
+    },
+    {
+      "name": "f3_sash_fullhp_suppressed",
+      "label": "AI Pawniard at full HP with Focus Sash vs Falinks whose Close Combat kills (max 474 vs 120 HP): Sash survival forces aiDeadToPlayer false, so Swords Dance keeps its +6 setup score and Sucker Punch gets no +11 desperation bonus.",
+      "attacker": {
+        "species": "Pawniard",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Sucker Punch",
+          "Iron Head",
+          "Knock Off",
+          "Swords Dance"
+        ],
+        "item": "Focus Sash"
+      },
+      "defender": {
+        "species": "Falinks",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Close Combat",
+          "Rock Slide",
+          "Iron Head",
+          "Retaliate"
+        ]
+      },
+      "field": {
+        "weather": "",
+        "terrain": ""
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "f3_sash_damaged_desperation",
+      "label": "Same as f3_sash_fullhp_suppressed but Pawniard is damaged to 40 HP: the Sash is inert, aiDeadToPlayer flips true, and Sucker Punch takes the +11 desperation bonus while Swords Dance drops to -40 versus the paired case.",
+      "attacker": {
+        "species": "Pawniard",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Sucker Punch",
+          "Iron Head",
+          "Knock Off",
+          "Swords Dance"
+        ],
+        "item": "Focus Sash",
+        "curHP": 40
+      },
+      "defender": {
+        "species": "Falinks",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Close Combat",
+          "Rock Slide",
+          "Iron Head",
+          "Retaliate"
+        ]
+      },
+      "field": {
+        "weather": "",
+        "terrain": ""
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "f3_sturdy_fullhp_suppressed",
+      "label": "AI Duraludon at full HP with Sturdy vs Conkeldurr whose Close Combat kills on the max roll (210 vs 145 HP): Sturdy blocks aiDeadToPlayer, so Nasty Plot keeps +6 and competes at the top.",
+      "attacker": {
+        "species": "Duraludon",
+        "level": 50,
+        "nature": "Modest",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Flash Cannon",
+          "Draco Meteor",
+          "Nasty Plot",
+          "Thunderbolt"
+        ],
+        "ability": "Sturdy"
+      },
+      "defender": {
+        "species": "Conkeldurr",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Close Combat",
+          "Drain Punch",
+          "Mach Punch",
+          "Ice Punch"
+        ]
+      },
+      "field": {
+        "weather": "",
+        "terrain": ""
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        0,
+        0.6000000000000001,
+        0.4,
+        0
+      ]
+    },
+    {
+      "name": "f3_sturdy_damaged",
+      "label": "Same as f3_sturdy_fullhp_suppressed but Duraludon is damaged to 60 HP: Sturdy already broken, aiDeadToPlayer true, and Nasty Plot drops to -40 versus the paired case.",
+      "attacker": {
+        "species": "Duraludon",
+        "level": 50,
+        "nature": "Modest",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Flash Cannon",
+          "Draco Meteor",
+          "Nasty Plot",
+          "Thunderbolt"
+        ],
+        "ability": "Sturdy",
+        "curHP": 60
+      },
+      "defender": {
+        "species": "Conkeldurr",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Close Combat",
+          "Drain Punch",
+          "Mach Punch",
+          "Ice Punch"
+        ]
+      },
+      "field": {
+        "weather": "",
+        "terrain": ""
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "f4_status_only_baseline",
+      "label": "AI Umbreon status-only moveset vs healthy Riolu: bp-0 moves route through getMoveIsStatus (Toxic +6, Thunder Wave +7 with its 50%-rate -1, Taunt +5, Moonlight -20 at full HP), so Thunder Wave leads with Toxic second.",
+      "attacker": {
+        "species": "Umbreon",
+        "level": 50,
+        "nature": "Hardy",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Toxic",
+          "Thunder Wave",
+          "Moonlight",
+          "Taunt"
+        ]
+      },
+      "defender": {
+        "species": "Riolu",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Rock Smash",
+          "Quick Attack",
+          "Feint",
+          "Screech"
+        ]
+      },
+      "field": {
+        "weather": "",
+        "terrain": ""
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        0.25,
+        0.75,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "f4_status_only_recovery_low",
+      "label": "Same as f4_status_only_baseline but Umbreon at 30% HP (50/170) and the player roll (28) cannot kill or out-damage the recovery: Moonlight switches from -20 to the full-weight +5/+2 recovery path and joins Thunder Wave at the top versus the paired baseline.",
+      "attacker": {
+        "species": "Umbreon",
+        "level": 50,
+        "nature": "Hardy",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Toxic",
+          "Thunder Wave",
+          "Moonlight",
+          "Taunt"
+        ],
+        "curHP": 50
+      },
+      "defender": {
+        "species": "Riolu",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Rock Smash",
+          "Quick Attack",
+          "Feint",
+          "Screech"
+        ]
+      },
+      "field": {
+        "weather": "",
+        "terrain": ""
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        0,
+        0.25,
+        0.75,
+        0
+      ]
+    },
+    {
+      "name": "f4_seismic_toss_not_status",
+      "label": "AI Blissey with Seismic Toss vs paralyzed Rookidee at 40 HP: Seismic Toss (50 fixed damage) is bp-0-but-damaging (zeroBPButNotStatus), so it kills from the +6 faster-kill/HD path and dominates; Thunder Wave is -20 (player already has a status), Soft-Boiled -20 at full HP, Minimize defaults to +6.",
+      "attacker": {
+        "species": "Blissey",
+        "level": 50,
+        "nature": "Hardy",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Seismic Toss",
+          "Soft-Boiled",
+          "Thunder Wave",
+          "Minimize"
+        ]
+      },
+      "defender": {
+        "species": "Rookidee",
+        "level": 50,
+        "nature": "Hardy",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Peck",
+          "Power Trip",
+          "Growl",
+          "Rock Smash"
+        ],
+        "status": "par",
+        "curHP": 40
+      },
+      "field": {
+        "weather": "",
+        "terrain": ""
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "f5_dd_taunt_baseline",
+      "label": "AI Gyarados with Dragon Dance + Taunt vs Mudsdale (player max roll 25): Dragon Dance scores the +6 offensive-setup default and Taunt +5, and Gyarados own Earthquake stays the HD move.",
+      "attacker": {
+        "species": "Gyarados",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Dragon Dance",
+          "Waterfall",
+          "Taunt",
+          "Earthquake"
+        ]
+      },
+      "defender": {
+        "species": "Mudsdale",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Mud-Slap",
+          "Iron Head",
+          "Earth Power",
+          "Body Slam"
+        ]
+      },
+      "field": {
+        "weather": "",
+        "terrain": ""
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        0.4,
+        0.6000000000000001,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "f5_dd_twohko_downweighted",
+      "label": "Same as f5_dd_taunt_baseline but Gyarados at 50 HP: the player 2HKOs (25*2 >= 50), so Dragon Dance is downweighted 6-5=+1 versus the paired baseline.",
+      "attacker": {
+        "species": "Gyarados",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Dragon Dance",
+          "Waterfall",
+          "Taunt",
+          "Earthquake"
+        ],
+        "curHP": 50
+      },
+      "defender": {
+        "species": "Mudsdale",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Mud-Slap",
+          "Iron Head",
+          "Earth Power",
+          "Body Slam"
+        ]
+      },
+      "field": {
+        "weather": "",
+        "terrain": ""
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "f5_dd_player_asleep_upweighted",
+      "label": "Same as f5_dd_taunt_baseline but the player Mudsdale is asleep: playerIncapacitated adds +3, so Dragon Dance rises to +9 versus the paired baseline.",
+      "attacker": {
+        "species": "Gyarados",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Dragon Dance",
+          "Waterfall",
+          "Taunt",
+          "Earthquake"
+        ]
+      },
+      "defender": {
+        "species": "Mudsdale",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Mud-Slap",
+          "Iron Head",
+          "Earth Power",
+          "Body Slam"
+        ],
+        "status": "slp"
+      },
+      "field": {
+        "weather": "",
+        "terrain": ""
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "f6_psn_1hp_protect_blocked",
+      "label": "AI Garbodor poisoned at 1 HP with Protect in the moveset: getAiDeadToSecondaryDamage sees psn chip (18) >= curHP, so Protect is blocked at -20.",
+      "attacker": {
+        "species": "Garbodor",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Protect",
+          "Gunk Shot",
+          "Toxic Spikes",
+          "Rock Blast"
+        ],
+        "status": "psn",
+        "curHP": 1
+      },
+      "defender": {
+        "species": "Machamp",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Close Combat",
+          "Rock Slide",
+          "Knock Off",
+          "Ice Punch"
+        ]
+      },
+      "field": {
+        "weather": "",
+        "terrain": ""
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        0,
+        0.30000000000000004,
+        0.7000000000000001,
+        0
+      ]
+    },
+    {
+      "name": "f6_tox_counter_protect_blocked",
+      "label": "AI Garbodor badly poisoned with toxicCounter 2 at 10 HP: 9*2 >= 10, so Protect is blocked at -20 by the toxic-counter path.",
+      "attacker": {
+        "species": "Garbodor",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Protect",
+          "Gunk Shot",
+          "Toxic Spikes",
+          "Rock Blast"
+        ],
+        "status": "tox",
+        "curHP": 10,
+        "toxicCounter": 2
+      },
+      "defender": {
+        "species": "Machamp",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Close Combat",
+          "Rock Slide",
+          "Knock Off",
+          "Ice Punch"
+        ]
+      },
+      "field": {
+        "weather": "",
+        "terrain": ""
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        0,
+        0.30000000000000004,
+        0.7000000000000001,
+        0
+      ]
+    },
+    {
+      "name": "f6_hail_1hp_protect_blocked",
+      "label": "AI Garbodor at 1 HP in Hail with Protect: hail chip (9) >= 1 HP, so Protect is blocked at -20 by the weather-damage path.",
+      "attacker": {
+        "species": "Garbodor",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Protect",
+          "Gunk Shot",
+          "Toxic Spikes",
+          "Rock Blast"
+        ],
+        "curHP": 1
+      },
+      "defender": {
+        "species": "Machamp",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Close Combat",
+          "Rock Slide",
+          "Knock Off",
+          "Ice Punch"
+        ]
+      },
+      "field": {
+        "weather": "Hail",
+        "terrain": ""
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        0,
+        0.30000000000000004,
+        0.7000000000000001,
+        0
+      ]
+    },
+    {
+      "name": "f6_hail_ice_protect_allowed",
+      "label": "AI Weavile (Ice-type, hail-immune) at 1 HP in Hail with Protect: no secondary damage applies, so Protect keeps its baseline +6 versus the paired hail case.",
+      "attacker": {
+        "species": "Weavile",
+        "level": 50,
+        "nature": "Jolly",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Protect",
+          "Night Slash",
+          "Ice Shard",
+          "Knock Off"
+        ],
+        "curHP": 1
+      },
+      "defender": {
+        "species": "Machamp",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Close Combat",
+          "Rock Slide",
+          "Knock Off",
+          "Ice Punch"
+        ]
+      },
+      "field": {
+        "weather": "Hail",
+        "terrain": ""
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        0.39125000000000004,
+        0.018437500000000002,
+        0.5903125,
+        0
+      ]
+    },
+    {
+      "name": "f7_ss_faster_safe",
+      "label": "AI Cloyster faster than Mudsdale whose attacks are too weak (max roll 30) to KO even after a Shell Smash boost: the safe +6+2 Shell Smash branch fires and dominates the distribution.",
+      "attacker": {
+        "species": "Cloyster",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Shell Smash",
+          "Icicle Crash",
+          "Surf",
+          "Ice Shard"
+        ]
+      },
+      "defender": {
+        "species": "Mudsdale",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Mud-Slap",
+          "Iron Head",
+          "Earth Power",
+          "Body Slam"
+        ]
+      },
+      "field": {
+        "weather": "",
+        "terrain": ""
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        0.8942447916666668,
+        0.09369791666666667,
+        0.012057291666666668,
+        0
+      ]
+    },
+    {
+      "name": "f7_ss_faster_dead_now",
+      "label": "Same matchup shape but the player is Machamp whose Close Combat already kills (186 vs 125 HP): getAIDeadAfterShellSmash finds the AI dead, so Shell Smash takes the risky 6-2 branch on top of the -40 dead-to-player setup penalty versus the paired safe case.",
+      "attacker": {
+        "species": "Cloyster",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Shell Smash",
+          "Icicle Crash",
+          "Surf",
+          "Ice Shard"
+        ]
+      },
+      "defender": {
+        "species": "Machamp",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Close Combat",
+          "Rock Slide",
+          "Knock Off",
+          "Ice Punch"
+        ]
+      },
+      "field": {
+        "weather": "",
+        "terrain": ""
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "f7_ss_slower_killed_now",
+      "label": "AI Cloyster (White Herb) slower than Kartana whose Leaf Blade already kills (134 vs 125 HP): the AI is dead to player now, so Shell Smash scores the risky 6-2 branch.",
+      "attacker": {
+        "species": "Cloyster",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Shell Smash",
+          "Icicle Crash",
+          "Surf",
+          "Ice Shard"
+        ],
+        "item": "White Herb"
+      },
+      "defender": {
+        "species": "Kartana",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Leaf Blade",
+          "Sacred Sword",
+          "Smart Strike",
+          "Air Slash"
+        ]
+      },
+      "field": {
+        "weather": "",
+        "terrain": ""
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        0,
+        0,
+        0,
+        1.0000000000000002
+      ]
+    },
+    {
+      "name": "f7_ss_sash_fullhp_safe",
+      "label": "AI Cloyster at full HP with Focus Sash vs Mudsdale+Earthquake (the same player that KOs after a Smash in the paired case): the Sash exempts the AI from the post-Smash KO check, so Shell Smash scores the safe 6+2 branch.",
+      "attacker": {
+        "species": "Cloyster",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Shell Smash",
+          "Icicle Crash",
+          "Surf",
+          "Ice Shard"
+        ],
+        "item": "Focus Sash"
+      },
+      "defender": {
+        "species": "Mudsdale",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Earthquake",
+          "Mud-Slap",
+          "Iron Head",
+          "Body Slam"
+        ]
+      },
+      "field": {
+        "weather": "",
+        "terrain": ""
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        0.8942447916666668,
+        0.09369791666666667,
+        0.012057291666666668,
+        0
+      ]
+    },
+    {
+      "name": "f8_recover_slower_low_fullweight",
+      "label": "AI Slowbro (slower than Blissey) at 35% HP: shouldAIRecover takes the aiHealthPercentage<50 branch and returns 1, so Slack Off gets the full-weight +5/+2 merged score and dominates.",
+      "attacker": {
+        "species": "Slowbro",
+        "level": 50,
+        "nature": "Bold",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Scald",
+          "Psychic",
+          "Slack Off",
+          "Psyshock"
+        ],
+        "curHP": 60
+      },
+      "defender": {
+        "species": "Blissey",
+        "level": 50,
+        "nature": "Hardy",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Seismic Toss",
+          "Soft-Boiled",
+          "Ice Punch",
+          "Thunder Wave"
+        ]
+      },
+      "field": {
+        "weather": "",
+        "terrain": ""
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        0,
+        0,
+        0.8,
+        0.2
+      ]
+    },
+    {
+      "name": "f8_recover_slower_mid_75",
+      "label": "Same as f8_recover_slower_low_fullweight but Slowbro at 53% HP: shouldAIRecover returns 0.75, so the +5/+7 split is heavier on +5 than the paired low-HP case.",
+      "attacker": {
+        "species": "Slowbro",
+        "level": 50,
+        "nature": "Bold",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Scald",
+          "Psychic",
+          "Slack Off",
+          "Psyshock"
+        ],
+        "curHP": 90
+      },
+      "defender": {
+        "species": "Blissey",
+        "level": 50,
+        "nature": "Hardy",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Seismic Toss",
+          "Soft-Boiled",
+          "Ice Punch",
+          "Thunder Wave"
+        ]
+      },
+      "field": {
+        "weather": "",
+        "terrain": ""
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        0,
+        0,
+        0.6000000000000001,
+        0.4
+      ]
+    },
+    {
+      "name": "f8_recover_full_hp_discouraged",
+      "label": "AI Slowbro at full HP: recovery is useless, so Slack Off is -20 regardless of the paired low-HP weights.",
+      "attacker": {
+        "species": "Slowbro",
+        "level": 50,
+        "nature": "Bold",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Scald",
+          "Psychic",
+          "Slack Off",
+          "Psyshock"
+        ]
+      },
+      "defender": {
+        "species": "Blissey",
+        "level": 50,
+        "nature": "Hardy",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Seismic Toss",
+          "Soft-Boiled",
+          "Ice Punch",
+          "Thunder Wave"
+        ]
+      },
+      "field": {
+        "weather": "",
+        "terrain": ""
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "f8_recover_tox_blocked",
+      "label": "AI Slowbro badly poisoned at 35% HP: shouldAIRecover returns 0 for tox, so Slack Off collapses to the bare +5 weight versus the paired full-weight case.",
+      "attacker": {
+        "species": "Slowbro",
+        "level": 50,
+        "nature": "Bold",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Scald",
+          "Psychic",
+          "Slack Off",
+          "Psyshock"
+        ],
+        "status": "tox",
+        "curHP": 60,
+        "toxicCounter": 1
+      },
+      "defender": {
+        "species": "Blissey",
+        "level": 50,
+        "nature": "Hardy",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Seismic Toss",
+          "Soft-Boiled",
+          "Ice Punch",
+          "Thunder Wave"
+        ]
+      },
+      "field": {
+        "weather": "",
+        "terrain": ""
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "f9_baton_pass_baseline",
+      "label": "AI Mew (+2 Atk from Swords Dance) with Baton Pass vs Machamp, lastMon flags off and no substitute: Baton Pass scores the +14 pass-with-boosts bonus and dominates.",
+      "attacker": {
+        "species": "Mew",
+        "level": 50,
+        "nature": "Timid",
+        "evs": {},
+        "ivs": {},
+        "boosts": {
+          "atk": 2
+        },
+        "moves": [
+          "Baton Pass",
+          "Psychic",
+          "Calm Mind",
+          "Aura Sphere"
+        ]
+      },
+      "defender": {
+        "species": "Machamp",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Close Combat",
+          "Rock Slide",
+          "Knock Off",
+          "Ice Punch"
+        ]
+      },
+      "field": {
+        "weather": "",
+        "terrain": ""
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "f9_baton_pass_lastmon_blocked",
+      "label": "Same as f9_baton_pass_baseline but lastMonAiOpt on: Baton Pass is blocked at -20 and drops out entirely versus the paired case.",
+      "attacker": {
+        "species": "Mew",
+        "level": 50,
+        "nature": "Timid",
+        "evs": {},
+        "ivs": {},
+        "boosts": {
+          "atk": 2
+        },
+        "moves": [
+          "Baton Pass",
+          "Psychic",
+          "Calm Mind",
+          "Aura Sphere"
+        ]
+      },
+      "defender": {
+        "species": "Machamp",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Close Combat",
+          "Rock Slide",
+          "Knock Off",
+          "Ice Punch"
+        ]
+      },
+      "field": {
+        "weather": "",
+        "terrain": ""
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": true,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        0,
+        0.6000000000000001,
+        0.4,
+        0
+      ]
+    },
+    {
+      "name": "f9_explosion_lastmon_off",
+      "label": "AI Electrode at 38% HP (50/135) with Explosion, both lastMon flags off: Explosion scores +7 at 50%.",
+      "attacker": {
+        "species": "Electrode",
+        "level": 50,
+        "nature": "Timid",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Explosion",
+          "Thunderbolt",
+          "Light Screen",
+          "Volt Switch"
+        ],
+        "curHP": 50
+      },
+      "defender": {
+        "species": "Machamp",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Close Combat",
+          "Rock Slide",
+          "Knock Off",
+          "Ice Punch"
+        ]
+      },
+      "field": {
+        "weather": "",
+        "terrain": ""
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        0.4,
+        0.4,
+        0.2,
+        0
+      ]
+    },
+    {
+      "name": "f9_explosion_both_last_penalized",
+      "label": "Same as f9_explosion_lastmon_off but both lastMon flags on: Explosion carries the extra always-on -1, dropping the effective score to +6 at 50% versus the paired case.",
+      "attacker": {
+        "species": "Electrode",
+        "level": 50,
+        "nature": "Timid",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Explosion",
+          "Thunderbolt",
+          "Light Screen",
+          "Volt Switch"
+        ],
+        "curHP": 50
+      },
+      "defender": {
+        "species": "Machamp",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Close Combat",
+          "Rock Slide",
+          "Knock Off",
+          "Ice Punch"
+        ]
+      },
+      "field": {
+        "weather": "",
+        "terrain": ""
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": true,
+        "playerLastMonAiOpt": true,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        0.13333333333333333,
+        0.5333333333333333,
+        0.33333333333333337,
+        0
+      ]
+    },
+    {
+      "name": "f10_fake_out_first_turn",
+      "label": "AI Lopunny on its first turn out with Fake Out: firstTurnOut turns Fake Out into a +9 lead move and it dominates.",
+      "attacker": {
+        "species": "Lopunny",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Fake Out",
+          "High Jump Kick",
+          "Return",
+          "Ice Punch"
+        ]
+      },
+      "defender": {
+        "species": "Machamp",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Close Combat",
+          "Rock Slide",
+          "Knock Off",
+          "Ice Punch"
+        ]
+      },
+      "field": {
+        "weather": "",
+        "terrain": ""
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": true,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "f10_fake_out_later_turn",
+      "label": "Same as f10_fake_out_first_turn but not the first turn out: Fake Out collapses to -40 and the distribution moves to the damage moves versus the paired first-turn case.",
+      "attacker": {
+        "species": "Lopunny",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Fake Out",
+          "High Jump Kick",
+          "Return",
+          "Ice Punch"
+        ]
+      },
+      "defender": {
+        "species": "Machamp",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Close Combat",
+          "Rock Slide",
+          "Knock Off",
+          "Ice Punch"
+        ]
+      },
+      "field": {
+        "weather": "",
+        "terrain": ""
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        0,
+        0.005859375000000001,
+        0.9941406250000001,
+        0
+      ]
+    },
+    {
+      "name": "f10_encore_player_first_out",
+      "label": "AI Alakazam (faster) with Encore, encoreIncentive on, but the player just switched in (playerFirstTurnOut): Encore is blocked at -40 because there is nothing to encore.",
+      "attacker": {
+        "species": "Alakazam",
+        "level": 50,
+        "nature": "Timid",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Encore",
+          "Psychic",
+          "Shadow Ball",
+          "Recover"
+        ]
+      },
+      "defender": {
+        "species": "Machamp",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Close Combat",
+          "Rock Slide",
+          "Knock Off",
+          "Ice Punch"
+        ]
+      },
+      "field": {
+        "weather": "",
+        "terrain": ""
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": true,
+        "playerFirstTurnOutAiOpt": true,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "f10_encore_player_not_first",
+      "label": "Same as f10_encore_player_first_out but the player has been out: Encore scores +7 (faster + encore incentive) versus the paired blocked case.",
+      "attacker": {
+        "species": "Alakazam",
+        "level": 50,
+        "nature": "Timid",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Encore",
+          "Psychic",
+          "Shadow Ball",
+          "Recover"
+        ]
+      },
+      "defender": {
+        "species": "Machamp",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Close Combat",
+          "Rock Slide",
+          "Knock Off",
+          "Ice Punch"
+        ]
+      },
+      "field": {
+        "weather": "",
+        "terrain": ""
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": true,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        0.45,
+        0.55,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "f11_protect_baseline",
+      "label": "AI Skarmory with Protect vs Machamp, all protect flags off: Protect scores its neutral +6.",
+      "attacker": {
+        "species": "Skarmory",
+        "level": 50,
+        "nature": "Impish",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Protect",
+          "Brave Bird",
+          "Roost",
+          "Swords Dance"
+        ]
+      },
+      "defender": {
+        "species": "Machamp",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Close Combat",
+          "Rock Slide",
+          "Knock Off",
+          "Ice Punch"
+        ]
+      },
+      "field": {
+        "weather": "",
+        "terrain": ""
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        0.26666666666666666,
+        0.4666666666666667,
+        0,
+        0.26666666666666666
+      ]
+    },
+    {
+      "name": "f11_protect_incentive",
+      "label": "Same as f11_protect_baseline but protectIncentiveAiOpt on: Protect rises to +7 and dominates versus the paired baseline.",
+      "attacker": {
+        "species": "Skarmory",
+        "level": 50,
+        "nature": "Impish",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Protect",
+          "Brave Bird",
+          "Roost",
+          "Swords Dance"
+        ]
+      },
+      "defender": {
+        "species": "Machamp",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Close Combat",
+          "Rock Slide",
+          "Knock Off",
+          "Ice Punch"
+        ]
+      },
+      "field": {
+        "weather": "",
+        "terrain": ""
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": true,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        0.8,
+        0.2,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "f11_protect_disincentive",
+      "label": "Same as f11_protect_baseline but protectDisincentiveAiOpt on: Protect falls to +4 and drops out of the top versus the paired baseline.",
+      "attacker": {
+        "species": "Skarmory",
+        "level": 50,
+        "nature": "Impish",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Protect",
+          "Brave Bird",
+          "Roost",
+          "Swords Dance"
+        ]
+      },
+      "defender": {
+        "species": "Machamp",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Close Combat",
+          "Rock Slide",
+          "Knock Off",
+          "Ice Punch"
+        ]
+      },
+      "field": {
+        "weather": "",
+        "terrain": ""
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": true,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        0,
+        0.6000000000000001,
+        0,
+        0.4
+      ]
+    },
+    {
+      "name": "f11_protect_last_turn_split",
+      "label": "Same as f11_protect_baseline but aiProtectLastTurn on: Protect keeps +6 but gains the -20 at 50% split, halving its share versus the paired baseline.",
+      "attacker": {
+        "species": "Skarmory",
+        "level": 50,
+        "nature": "Impish",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Protect",
+          "Brave Bird",
+          "Roost",
+          "Swords Dance"
+        ]
+      },
+      "defender": {
+        "species": "Machamp",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Close Combat",
+          "Rock Slide",
+          "Knock Off",
+          "Ice Punch"
+        ]
+      },
+      "field": {
+        "weather": "",
+        "terrain": ""
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": true,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        0.13333333333333333,
+        0.5333333333333333,
+        0,
+        0.33333333333333337
+      ]
+    },
+    {
+      "name": "f11_protect_last_two_blocked",
+      "label": "Same as f11_protect_baseline but aiProtectLastTwoTurns on: Protect is hard-blocked at -20 versus the paired baseline.",
+      "attacker": {
+        "species": "Skarmory",
+        "level": 50,
+        "nature": "Impish",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Protect",
+          "Brave Bird",
+          "Roost",
+          "Swords Dance"
+        ]
+      },
+      "defender": {
+        "species": "Machamp",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Close Combat",
+          "Rock Slide",
+          "Knock Off",
+          "Ice Punch"
+        ]
+      },
+      "field": {
+        "weather": "",
+        "terrain": ""
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": true,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        0,
+        0.6000000000000001,
+        0,
+        0.4
+      ]
+    },
+    {
+      "name": "f12_status_flags_all_off",
+      "label": "AI Mew with Encore/Taunt/Imprison/Magnet Rise vs Sandaconda, all four flags off: Encore gets the +6 bp-0 default (faster, no incentive), Taunt +5, Imprison +9 (shares Taunt with the player), Magnet Rise +8 (faster + player ground move) - Imprison leads.",
+      "attacker": {
+        "species": "Mew",
+        "level": 50,
+        "nature": "Timid",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Encore",
+          "Taunt",
+          "Imprison",
+          "Magnet Rise"
+        ]
+      },
+      "defender": {
+        "species": "Sandaconda",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Taunt",
+          "Earthquake",
+          "Glare",
+          "Coil"
+        ]
+      },
+      "field": {
+        "weather": "",
+        "terrain": ""
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "name": "f12_status_flags_all_on",
+      "label": "Same as f12_status_flags_all_off with encoreIncentive/taunt/imprison/magnetRise (and the dead playerMagnetRisen flag) flipped on: Encore +7, Taunt -40, Imprison -20, Magnet Rise -40 - each move shifts in the diff of the pair and Encore leads.",
+      "attacker": {
+        "species": "Mew",
+        "level": 50,
+        "nature": "Timid",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Encore",
+          "Taunt",
+          "Imprison",
+          "Magnet Rise"
+        ]
+      },
+      "defender": {
+        "species": "Sandaconda",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Taunt",
+          "Earthquake",
+          "Glare",
+          "Coil"
+        ]
+      },
+      "field": {
+        "weather": "",
+        "terrain": ""
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": true,
+        "imprisonAiOpt": true,
+        "encoreAiOpt": true,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": true,
+        "playerMagnetRisenAiOpt": true,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "f12_player_grounded_off",
+      "label": "AI Zygarde with Thousand Arrows vs flying Corviknight, playerGrounded off: Thousand Arrows takes the +6 grounding bonus on top of HD and dominates (Coil setup ties only in the non-HD keys).",
+      "attacker": {
+        "species": "Zygarde",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Thousand Arrows",
+          "Extreme Speed",
+          "Outrage",
+          "Coil"
+        ]
+      },
+      "defender": {
+        "species": "Corviknight",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Brave Bird",
+          "Iron Head",
+          "Body Press",
+          "Roost"
+        ]
+      },
+      "field": {
+        "weather": "",
+        "terrain": ""
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "f12_player_grounded_on",
+      "label": "Same as f12_player_grounded_off but playerGroundedAiOpt on: the player is already grounded, so Thousand Arrows loses the +6 and splits with Coil setup versus the paired case.",
+      "attacker": {
+        "species": "Zygarde",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Thousand Arrows",
+          "Extreme Speed",
+          "Outrage",
+          "Coil"
+        ]
+      },
+      "defender": {
+        "species": "Corviknight",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Brave Bird",
+          "Iron Head",
+          "Body Press",
+          "Roost"
+        ]
+      },
+      "field": {
+        "weather": "",
+        "terrain": ""
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": true,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        0.6000000000000001,
+        0,
+        0,
+        0.4
+      ]
+    },
+    {
+      "name": "f13_dual_wingbeat_two_hit",
+      "label": "AI Corviknight with Dual Wingbeat vs Rattata: the two-hit scaling multiplies damage rolls (58*2=116) before the HD/kill math; Brave Bird stays the HD move.",
+      "attacker": {
+        "species": "Corviknight",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Dual Wingbeat",
+          "Brave Bird",
+          "Iron Head",
+          "Roost"
+        ]
+      },
+      "defender": {
+        "species": "Rattata",
+        "level": 50,
+        "nature": "Hardy",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Tackle",
+          "Quick Attack",
+          "Bite",
+          "Tail Whip"
+        ]
+      },
+      "field": {
+        "weather": "",
+        "terrain": ""
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        0.2083333333333334,
+        0.5833333333333334,
+        0.2083333333333334,
+        0
+      ]
+    },
+    {
+      "name": "f13_triple_axel_progressive",
+      "label": "AI Weavile with Triple Axel vs Machamp: the Triple Axel special path recomputes 20/40/60 BP hits as cumulative Ice Punch rolls and Triple Axel ends up the dominant HD move.",
+      "attacker": {
+        "species": "Weavile",
+        "level": 50,
+        "nature": "Jolly",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Triple Axel",
+          "Night Slash",
+          "Ice Shard",
+          "Knock Off"
+        ]
+      },
+      "defender": {
+        "species": "Machamp",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Close Combat",
+          "Rock Slide",
+          "Knock Off",
+          "Ice Punch"
+        ]
+      },
+      "field": {
+        "weather": "",
+        "terrain": ""
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "f13_player_multihit_kill_assessment",
+      "label": "AI Applin at 78% HP (90/115) vs Melmetal: without scaling the best player roll is 63 (no kill), but Double Iron Bash scaled x2 reaches 104 >= 90, so aiDeadToPlayer flips on and Dragon Dance is nuked to -40.",
+      "attacker": {
+        "species": "Applin",
+        "level": 50,
+        "nature": "Hardy",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Dragon Breath",
+          "Dragon Dance",
+          "Rest",
+          "Protect"
+        ],
+        "curHP": 90
+      },
+      "defender": {
+        "species": "Melmetal",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Double Iron Bash",
+          "Earthquake",
+          "Mega Punch",
+          "Thunder Punch"
+        ]
+      },
+      "field": {
+        "weather": "",
+        "terrain": ""
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        0.6000000000000001,
+        0,
+        0,
+        0.4
+      ]
+    },
+    {
+      "name": "f14_crit_player_dampened",
+      "label": "Field isCrit on, player Machamp Stone Edge vs AI Togekiss at 84% HP (130/155): the /1.5 crit dampening drops the player roll to 129 (< 130 HP), so the AI is not dead to player and Nasty Plot keeps its +6 setup score.",
+      "attacker": {
+        "species": "Togekiss",
+        "level": 50,
+        "nature": "Timid",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Nasty Plot",
+          "Air Slash",
+          "Dazzling Gleam",
+          "Aura Sphere"
+        ],
+        "curHP": 130
+      },
+      "defender": {
+        "species": "Machamp",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Stone Edge",
+          "Close Combat",
+          "Rock Slide",
+          "Knock Off"
+        ]
+      },
+      "field": {
+        "weather": "",
+        "terrain": "",
+        "isCrit": true
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        0.38177083333333334,
+        0.18138020833333335,
+        0.4368489583333333,
+        0
+      ]
+    },
+    {
+      "name": "f14_nocrit_player_deadly",
+      "label": "Same as f14_crit_player_dampened without isCrit: the undampened Stone Edge roll (194) kills the 130-HP Togekiss, so Nasty Plot is nuked to -40 versus the paired crit case.",
+      "attacker": {
+        "species": "Togekiss",
+        "level": 50,
+        "nature": "Timid",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Nasty Plot",
+          "Air Slash",
+          "Dazzling Gleam",
+          "Aura Sphere"
+        ],
+        "curHP": 130
+      },
+      "defender": {
+        "species": "Machamp",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Stone Edge",
+          "Close Combat",
+          "Rock Slide",
+          "Knock Off"
+        ]
+      },
+      "field": {
+        "weather": "",
+        "terrain": ""
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        0,
+        0.28710937500000006,
+        0.712890625,
+        0
+      ]
+    },
+    {
+      "name": "f14_sniper_crit_further_dampened",
+      "label": "Field isCrit on, player Kingdra (Sniper) Hydro Pump vs AI Togekiss at 45% HP (70/155): the double /1.5 Sniper dampening keeps the roll (69) below the kill threshold, so Nasty Plot keeps +6 (a plain crit at 104 would cross it and nuke it).",
+      "attacker": {
+        "species": "Togekiss",
+        "level": 50,
+        "nature": "Timid",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Nasty Plot",
+          "Air Slash",
+          "Dazzling Gleam",
+          "Aura Sphere"
+        ],
+        "curHP": 70
+      },
+      "defender": {
+        "species": "Kingdra",
+        "level": 50,
+        "nature": "Modest",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Hydro Pump",
+          "Octazooka",
+          "Waterfall",
+          "Dragon Pulse"
+        ],
+        "ability": "Sniper"
+      },
+      "field": {
+        "weather": "",
+        "terrain": "",
+        "isCrit": true
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        0.4,
+        0,
+        0.6000000000000001,
+        0
+      ]
+    },
+    {
+      "name": "f14_crit_guaranteed_exempt",
+      "label": "Field isCrit on, player Urshifu Wicked Blow (guaranteed crit, exempt from dampening) vs AI Toxtricity at 73% HP (110/150): the exempt roll (148) still kills, so Nasty Plot is nuked to -40 - the /1.5-dampened roll (99) would not kill and would leave Nasty Plot at +6.",
+      "attacker": {
+        "species": "Toxtricity",
+        "level": 50,
+        "nature": "Modest",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Overdrive",
+          "Nasty Plot",
+          "Boomburst",
+          "Volt Switch"
+        ],
+        "curHP": 110
+      },
+      "defender": {
+        "species": "Urshifu",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Wicked Blow",
+          "Close Combat",
+          "U-turn",
+          "Brick Break"
+        ]
+      },
+      "field": {
+        "weather": "",
+        "terrain": "",
+        "isCrit": true
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        0.015625,
+        0,
+        0.9843749999999999,
+        0
+      ]
+    },
+    {
+      "name": "f15_trick_room_up_faster",
+      "label": "AI Rhyperior slower than Falinks (90 HP) under Trick Room: aiMovesFirst flips, so Earthquake kills on the top rolls carry the +6 faster-kill bonus.",
+      "attacker": {
+        "species": "Rhyperior",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Earthquake",
+          "Stone Edge",
+          "Ice Punch",
+          "Megahorn"
+        ]
+      },
+      "defender": {
+        "species": "Falinks",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Close Combat",
+          "Rock Slide",
+          "Iron Head",
+          "Retaliate"
+        ],
+        "curHP": 90
+      },
+      "field": {
+        "weather": "",
+        "terrain": "",
+        "isTrickRoom": true
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "f15_trick_room_down_slower",
+      "label": "Same as f15_trick_room_up_faster without Trick Room: the AI is slower, so the same top-roll Earthquake kills only get +3 versus the paired case.",
+      "attacker": {
+        "species": "Rhyperior",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Earthquake",
+          "Stone Edge",
+          "Ice Punch",
+          "Megahorn"
+        ]
+      },
+      "defender": {
+        "species": "Falinks",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Close Combat",
+          "Rock Slide",
+          "Iron Head",
+          "Retaliate"
+        ],
+        "curHP": 90
+      },
+      "field": {
+        "weather": "",
+        "terrain": ""
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "f15_sr_clean_first_turn",
+      "label": "AI Tyranitar on its first turn out with Stealth Rock and no rocks up on the player side: Stealth Rock scores +8 plus the 75%-rate +1.",
+      "attacker": {
+        "species": "Tyranitar",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Stealth Rock",
+          "Stone Edge",
+          "Crunch",
+          "Earthquake"
+        ]
+      },
+      "defender": {
+        "species": "Riolu",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Rock Smash",
+          "Quick Attack",
+          "Feint",
+          "Screech"
+        ]
+      },
+      "field": {
+        "weather": "",
+        "terrain": ""
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": true,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        0.4265625,
+        0,
+        0,
+        0.5734375
+      ]
+    },
+    {
+      "name": "f15_sr_already_up_useless",
+      "label": "Same as f15_sr_clean_first_turn but Stealth Rock is already up on the player side: the move collapses to -40 versus the paired clean case.",
+      "attacker": {
+        "species": "Tyranitar",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Stealth Rock",
+          "Stone Edge",
+          "Crunch",
+          "Earthquake"
+        ]
+      },
+      "defender": {
+        "species": "Riolu",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Rock Smash",
+          "Quick Attack",
+          "Feint",
+          "Screech"
+        ]
+      },
+      "field": {
+        "weather": "",
+        "terrain": "",
+        "defenderSide": {
+          "isSR": true
+        }
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": true,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "f15_tailwind_leech_clean",
+      "label": "AI Whimsicott with Tailwind and Leech Seed, no states up: Tailwind scores +5 (AI faster) and Leech Seed defaults to +6 through the bp-0 status path; the three +6-or-more moves split the distribution.",
+      "attacker": {
+        "species": "Whimsicott",
+        "level": 50,
+        "nature": "Timid",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Tailwind",
+          "Leech Seed",
+          "Moonblast",
+          "Encore"
+        ]
+      },
+      "defender": {
+        "species": "Sandaconda",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Taunt",
+          "Earthquake",
+          "Glare",
+          "Coil"
+        ]
+      },
+      "field": {
+        "weather": "",
+        "terrain": ""
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        0,
+        0.26666666666666666,
+        0.4666666666666667,
+        0.26666666666666666
+      ]
+    },
+    {
+      "name": "f15_tailwind_leech_up_useless",
+      "label": "Same as f15_tailwind_leech_clean but Tailwind is already up on the AI side and Leech Seed is already on the player: Tailwind collapses to -40 and Leech Seed to -20 versus the paired clean case.",
+      "attacker": {
+        "species": "Whimsicott",
+        "level": 50,
+        "nature": "Timid",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Tailwind",
+          "Leech Seed",
+          "Moonblast",
+          "Encore"
+        ]
+      },
+      "defender": {
+        "species": "Sandaconda",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Taunt",
+          "Earthquake",
+          "Glare",
+          "Coil"
+        ]
+      },
+      "field": {
+        "weather": "",
+        "terrain": "",
+        "attackerSide": {
+          "isTailwind": true
+        },
+        "defenderSide": {
+          "isSeeded": true
+        }
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        0,
+        0,
+        0.6000000000000001,
+        0.4
+      ]
+    },
+    {
+      "name": "f15_sun_boosted_fire",
+      "label": "AI Charizard vs Blissey (330 HP) in Sun: the 1.5x sun boost pushes Flare Blitz (334) past the kill threshold it would miss without sun (223), so Flare Blitz takes the kill bonus and dominates.",
+      "attacker": {
+        "species": "Charizard",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Flare Blitz",
+          "Earthquake",
+          "Dragon Claw",
+          "Air Slash"
+        ]
+      },
+      "defender": {
+        "species": "Blissey",
+        "level": 50,
+        "nature": "Hardy",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Seismic Toss",
+          "Soft-Boiled",
+          "Ice Punch",
+          "Thunder Wave"
+        ]
+      },
+      "field": {
+        "weather": "Sun",
+        "terrain": ""
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "f15_psychic_terrain_no_priority",
+      "label": "AI Gengar with Sucker Punch vs Machamp in Psychic Terrain: the terrain blocks the priority move outright (0 damage) and Sucker Punch collapses to -50 (no-damage -10 plus terrain -40), so it is never clicked.",
+      "attacker": {
+        "species": "Gengar",
+        "level": 50,
+        "nature": "Timid",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Sucker Punch",
+          "Shadow Ball",
+          "Focus Blast",
+          "Sludge Bomb"
+        ]
+      },
+      "defender": {
+        "species": "Machamp",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Close Combat",
+          "Rock Slide",
+          "Knock Off",
+          "Ice Punch"
+        ]
+      },
+      "field": {
+        "weather": "",
+        "terrain": "Psychic"
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        0,
+        0.05969238281250001,
+        0.05187988281250001,
+        0.8884277343750001
+      ]
+    },
+    {
+      "name": "f16_4x_weakness_kill",
+      "label": "AI Rhyperior vs Charizard (Rock hits Fire/Flying for 4x): Rock Slide kills (364 vs 153 HP) despite the AI being slower, so the kill takes +3 and dominates.",
+      "attacker": {
+        "species": "Rhyperior",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Rock Slide",
+          "Earthquake",
+          "Megahorn",
+          "Ice Punch"
+        ]
+      },
+      "defender": {
+        "species": "Charizard",
+        "level": 50,
+        "nature": "Modest",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Flare Blitz",
+          "Air Slash",
+          "Dragon Claw",
+          "Earthquake"
+        ]
+      },
+      "field": {
+        "weather": "",
+        "terrain": ""
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "f16_speed_tie_kill_faster_treated",
+      "label": "AI Machamp vs same-species Machamp at 100 HP (exact speed tie): aiMovesFirst treats >= as faster, so the killing Dynamic Punch (111 vs 100) takes +6 instead of the slower +3.",
+      "attacker": {
+        "species": "Machamp",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Dynamic Punch",
+          "Stone Edge",
+          "Knock Off",
+          "Bulk Up"
+        ]
+      },
+      "defender": {
+        "species": "Machamp",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Dynamic Punch",
+          "Stone Edge",
+          "Knock Off",
+          "Bulk Up"
+        ],
+        "curHP": 100
+      },
+      "field": {
+        "weather": "",
+        "terrain": ""
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        0.8500000000000001,
+        0,
+        0,
+        0.15000000000000002
+      ]
+    },
+    {
+      "name": "f16_para_reversal_incentive",
+      "label": "AI Golurk (Thunder Wave) vs faster Cinderace: slower-but-faster-after-paralysis makes paraIncentive true, so Thunder Wave scores +8 instead of the baseline +7 and outranks the HD move.",
+      "attacker": {
+        "species": "Golurk",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Thunder Wave",
+          "Phantom Force",
+          "Ice Punch",
+          "Rock Tomb"
+        ]
+      },
+      "defender": {
+        "species": "Cinderace",
+        "level": 50,
+        "nature": "Jolly",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Pyro Ball",
+          "Sucker Punch",
+          "Court Change",
+          "Iron Head"
+        ]
+      },
+      "field": {
+        "weather": "",
+        "terrain": ""
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        0.847109375,
+        0.1397265625,
+        0,
+        0.013164062500000002
+      ]
+    },
+    {
+      "name": "f16_para_no_reversal_baseline",
+      "label": "AI Ferroseed (Thunder Wave) vs Cinderace: the AI is far below the reversal threshold (27 <= 152/4) so the incentive does not apply, and Thunder Wave stays at the +7 baseline versus the paired incentive case.",
+      "attacker": {
+        "species": "Ferroseed",
+        "level": 50,
+        "nature": "Relaxed",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Thunder Wave",
+          "Power Whip",
+          "Iron Defense",
+          "Seed Bomb"
+        ]
+      },
+      "defender": {
+        "species": "Cinderace",
+        "level": 50,
+        "nature": "Jolly",
+        "evs": {},
+        "ivs": {},
+        "boosts": {},
+        "moves": [
+          "Pyro Ball",
+          "Sucker Punch",
+          "Court Change",
+          "Iron Head"
+        ]
+      },
+      "field": {
+        "weather": "",
+        "terrain": ""
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        0.6000000000000001,
+        0.4,
+        0,
+        0
+      ]
     }
   ]
 }
