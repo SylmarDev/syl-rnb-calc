@@ -59,11 +59,7 @@ describe('edge cases', () => {
     expect(generateMoveDist(buildDamageResults(single), single.aiOptions)).toEqual([1]);
   });
 
-  // Fails until PR #53 merges: for the setup/priority desperation check the decomp
-  // AI sees Explosion / Self-Destruct / Misty Explosion damage without the defense
-  // drop (half the raw roll), so a raw-roll KO must not fire the +11 priority
-  // desperation bonus.
-  describe('explosion moves see half', () => {
+  describe('explosion moves see half damage', () => {
     test.each([
       ['Explosion', 'Electrode', [0.5000000000000001, 0.5000000000000001]],
       ['Self-Destruct', 'Electrode', [0.5000000000000001, 0.5000000000000001]],
@@ -76,6 +72,90 @@ describe('edge cases', () => {
         defender: {species: boomer, level: 50, nature: 'Hardy', evs: {}, ivs: {}, boosts: {}, moves: [move]},
         field: {weather: '', terrain: ''},
         aiOptions: {...flagsOff},
+        expected: expected as number[],
+      };
+      expect(generateMoveDist(buildDamageResults(caze), caze.aiOptions)).toEqual(caze.expected);
+    });
+  });
+
+  describe('Grassy Glide is priority in Grassy terrain', () => {
+    // both moves always KO, AI is slower: the terrain kill bonus (priority) is the only difference
+    test.each([
+      ['Grassy', [1.0000000000000002, 0]],
+      ['', [0.5000000000000001, 0.5000000000000001]],
+    ])('terrain %s: boosted Rillaboom kills with Grassy Glide and Close Combat', (terrain, expected) => {
+      const caze: CorpusCase = {
+        name: `edge_grassy_glide_kill_bonus_${terrain || 'no_terrain'}`,
+        label: 'AI Rillaboom (Choice Band, +2 atk) vs faster Weavile: both Grassy Glide and Close Combat always KO. In Grassy terrain Grassy Glide must be treated as priority (+6 kill bonus vs Close Combat\'s +3) and take the whole distribution.',
+        attacker: {species: 'Rillaboom', level: 50, nature: 'Adamant', evs: {atk: 252}, ivs: {}, boosts: {atk: 2}, item: 'Choice Band', moves: ['Grassy Glide', 'Close Combat']},
+        defender: {species: 'Weavile', level: 50, nature: 'Jolly', evs: {spe: 252}, ivs: {}, boosts: {}, moves: ['Bite', 'Feint']},
+        field: {weather: '', terrain},
+        aiOptions: {...flagsOff},
+        expected: expected as number[],
+      };
+      expect(generateMoveDist(buildDamageResults(caze), caze.aiOptions)).toEqual(caze.expected);
+    });
+
+    test.each([
+      ['Grassy', [1.0000000000000002, 0]],
+      ['', [0.31250000000000006, 0.6875]],
+    ])('terrain %s: dead-to-player Rillaboom at 40 HP gets the priority desperation bonus on Grassy Glide', (terrain, expected) => {
+      const caze: CorpusCase = {
+        name: `edge_grassy_glide_desperation_${terrain || 'no_terrain'}`,
+        label: 'AI Rillaboom at 40 HP is dead to the player Weavile and slower. Grassy Glide is priority in Grassy terrain, so it takes the +11 priority desperation bonus and dominates; without terrain Close Combat (4x) keeps the distribution.',
+        attacker: {species: 'Rillaboom', level: 50, nature: 'Adamant', evs: {atk: 252}, ivs: {}, boosts: {}, curHP: 40, moves: ['Grassy Glide', 'Close Combat']},
+        defender: {species: 'Weavile', level: 50, nature: 'Jolly', evs: {spe: 252, atk: 252}, ivs: {}, boosts: {}, moves: ['Icicle Crash', 'Night Slash']},
+        field: {weather: '', terrain},
+        aiOptions: {...flagsOff},
+        expected: expected as number[],
+      };
+      expect(generateMoveDist(buildDamageResults(caze), caze.aiOptions)).toEqual(caze.expected);
+    });
+  });
+
+  test('Burn Up on a non-Fire attacker is scored -20', () => {
+    const caze: CorpusCase = {
+      name: 'edge_burn_up_not_fire',
+      label: 'AI Garchomp with Burn Up vs Machamp: Burn Up outdamages the non-STAB Flash Cannon, but a non-Fire Burn Up user must take the -20 so Flash Cannon takes the distribution.',
+      attacker: {species: 'Garchomp', level: 50, nature: 'Modest', evs: {}, ivs: {}, boosts: {}, moves: ['Burn Up', 'Flash Cannon']},
+      defender: {species: 'Machamp', level: 50, nature: 'Hardy', evs: {}, ivs: {}, boosts: {}, moves: ['Tackle']},
+      field: {weather: '', terrain: ''},
+      aiOptions: {...flagsOff},
+      expected: [0, 1],
+    };
+    expect(generateMoveDist(buildDamageResults(caze), caze.aiOptions)).toEqual(caze.expected);
+  });
+
+  describe('Zap Cannon counts as a paralyzing move', () => {
+    test.each([
+      ['Nidoking', [0, 1]],
+      ['Goodra', [0.8500000000000001, 0.15000000000000002]],
+    ])('vs %s: para-move scoring applies (immune mons get the -20 block)', (defender, expected) => {
+      const caze: CorpusCase = {
+        name: `edge_zap_cannon_${defender.toLowerCase()}`,
+        label: `AI Magnezone with Zap Cannon + Flash Cannon vs ${defender}: Zap Cannon must go through the paralyzingMoves scoring (+7 incentive), and vs a Ground type it must take the -20 immunity block instead.`,
+        attacker: {species: 'Magnezone', level: 50, nature: 'Modest', evs: {}, ivs: {}, boosts: {}, moves: ['Zap Cannon', 'Flash Cannon']},
+        defender: {species: defender, level: 50, nature: 'Hardy', evs: {}, ivs: {}, boosts: {}, moves: ['Tackle']},
+        field: {weather: '', terrain: ''},
+        aiOptions: {...flagsOff},
+        expected: expected as number[],
+      };
+      expect(generateMoveDist(buildDamageResults(caze), caze.aiOptions)).toEqual(caze.expected);
+    });
+  });
+
+  describe('First Impression lead vs later turn', () => {
+    test.each([
+      [true, [1, 0]],
+      [false, [0, 1]],
+    ])('firstTurnOut %s: lead First Impression vs Liquidation', (firstTurnOut, expected) => {
+      const caze: CorpusCase = {
+        name: `edge_first_impression_${firstTurnOut ? 'first_turn' : 'later_turn'}`,
+        label: `AI Golisopod with First Impression + Liquidation. ${firstTurnOut ? 'On its first turn out First Impression is a lead move and takes the whole distribution even though Liquidation outdamages it.' : 'On later turns First Impression loses the lead bonus and Liquidation (the higher damage move) takes over.'}`,
+        attacker: {species: 'Golisopod', level: 50, nature: 'Adamant', evs: {atk: 252}, ivs: {}, boosts: {}, moves: ['First Impression', 'Liquidation']},
+        defender: {species: 'Goodra', level: 50, nature: 'Hardy', evs: {}, ivs: {}, boosts: {}, moves: ['Tackle']},
+        field: {weather: '', terrain: ''},
+        aiOptions: {...flagsOff, firstTurnOutAiOpt: firstTurnOut},
         expected: expected as number[],
       };
       expect(generateMoveDist(buildDamageResults(caze), caze.aiOptions)).toEqual(caze.expected);
