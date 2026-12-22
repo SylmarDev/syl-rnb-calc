@@ -115,6 +115,24 @@ describe('edge cases', () => {
     });
   });
 
+  describe('Counter / Mirror Coat Sturdy full-HP bonus', () => {
+    test.each([
+      ['Mirror Coat', ['Focus Blast', 'Psychic'], 'Gardevoir'],
+      ['Counter', ['Brick Break', 'Rock Slide'], 'Machamp'],
+    ])('%s gets +2 when player can KO but AI has Sturdy at 100% HP and only %s-split moves', (counterMove, playerMoves, playerSpecies) => {
+      const caze: CorpusCase = {
+        name: `edge_${counterMove.toLowerCase().replace(' ', '_')}_sturdy_full_hp_only_split`,
+        label: `AI Avalugg with Sturdy at 100% HP vs a player that can KO it and has only ${counterMove == 'Mirror Coat' ? 'special' : 'physical'} moves: per the docs Counter/Mirror Coat must score 6+2 = 8 and stay a live option; the 3.3.4 status-move scoring rules must not flush it to 0% (issue #48).`,
+        attacker: {species: 'Avalugg', level: 50, nature: 'Hardy', evs: {}, ivs: {}, ability: 'Sturdy', boosts: {}, moves: [counterMove, 'Body Slam']},
+        defender: {species: playerSpecies, level: 100, nature: 'Modest', evs: {spa: 252, atk: 252}, ivs: {}, boosts: {}, moves: playerMoves},
+        field: {weather: '', terrain: ''},
+        aiOptions: {...flagsOff},
+        expected: [0.9800000000000001, 0.019999999999999997] as number[],
+      };
+      expect(generateMoveDist(buildDamageResults(caze), caze.aiOptions)).toEqual(caze.expected);
+    });
+  });
+
   test('Burn Up on a non-Fire attacker is scored -20', () => {
     const caze: CorpusCase = {
       name: 'edge_burn_up_not_fire',
