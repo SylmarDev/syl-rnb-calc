@@ -476,6 +476,8 @@ $(".crit-rate").on("click", function () {
 
 // auto-update move details on select
 $(".move-selector").change(function () {
+	var prevNoCalc = window.NO_CALC;
+	window.NO_CALC = true;
 	var moveName = $(this).val();
 	var move = moves[moveName] || moves['(No Move)'];
 	var moveGroupObj = $(this).parent();
@@ -541,6 +543,7 @@ $(".move-selector").change(function () {
 		moveGroupObj.children(".stat-drops").hide();
 	}
 	moveGroupObj.children(".move-z").prop("checked", false);
+	window.NO_CALC = prevNoCalc;
 });
 
 $(".item").change(function () {
@@ -647,6 +650,7 @@ function drawTrainers(fullSetName, isOpposing) {
 
 // auto-update set details on select
 $(".set-selector").change(function () {
+	var prevNoCalc = window.NO_CALC;
 	window.NO_CALC = true;
 	var fullSetName = $(this).val();
 
@@ -840,7 +844,7 @@ $(".set-selector").change(function () {
 			pokeObj.find(".gender").val("");
 		} else pokeObj.find(".gender").parent().show();
 	}
-	window.NO_CALC = false;
+	window.NO_CALC = prevNoCalc;
 });
 
 function formatMovePool(moves) {
@@ -903,6 +907,8 @@ function setSetName(setName, arrayOfNames) {
 }
 
 $(".forme").change(function () {
+	var prevNoCalc = window.NO_CALC;
+	window.NO_CALC = true;
 	var altForme = pokedex[$(this).val()],
 		container = $(this).closest(".info-group").siblings(),
 		fullSetName = container.find(".select2-chosen").first().text(),
@@ -933,6 +939,7 @@ $(".forme").change(function () {
 		}
 	}
 	container.find(".ability").keyup();
+	window.NO_CALC = prevNoCalc;
 
 	// probably unnessesary for good, leaves mega stones equipped
 	// leaving commented out just in case
@@ -2402,6 +2409,8 @@ function showMassExport() {
 
 
 $(document).ready(function () {
+	var prevNoCalc = window.NO_CALC;
+	window.NO_CALC = true;
 	var params = new URLSearchParams(window.location.search);
 	var g = GENERATION[params.get('gen')] || 8;
 	$("#gen" + g).prop("checked", true);
@@ -2464,6 +2473,7 @@ $(document).ready(function () {
 	if (last != "") {
 		selectTrainer(parseInt(last, 10));
 	};
+	window.NO_CALC = prevNoCalc;
 
 	// set crit checkboxes to align their values
 	/* Crits on the top of the screen */

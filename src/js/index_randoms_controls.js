@@ -396,6 +396,9 @@ $(".mode").change(function () {
 });
 
 $(".notation").change(function () {
+	if (window.NO_CALC) {
+		return;
+	}
 	performCalculations();
 });
 
