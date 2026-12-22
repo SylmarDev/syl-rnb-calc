@@ -1,0 +1,878 @@
+{
+  "cases": [
+    {
+      "name": "basic_damaging",
+      "label": "Charizard 4 damaging moves vs Rattata. No special conditions. Tests calculateHighestDamage baseline.",
+      "attacker": {
+        "species": "Charizard",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "item": "",
+        "ability": "Blaze",
+        "boosts": {},
+        "status": "",
+        "moves": [
+          "Flare Blitz",
+          "Earthquake",
+          "Dragon Claw",
+          "Air Slash"
+        ]
+      },
+      "defender": {
+        "species": "Rattata",
+        "level": 50,
+        "nature": "Hardy",
+        "evs": {},
+        "ivs": {},
+        "item": "",
+        "ability": "Run Away",
+        "boosts": {},
+        "status": "",
+        "moves": [
+          "Tackle",
+          "Quick Attack",
+          "Bite",
+          "Tail Whip"
+        ]
+      },
+      "field": {
+        "weather": "",
+        "terrain": ""
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        0.9375000000000001,
+        0,
+        0,
+        0.06250000000000001
+      ]
+    },
+    {
+      "name": "ai_low_hp_recovery",
+      "label": "Charizard with Roost at 20 HP vs Rattata. Tests shouldAIRecover path.",
+      "attacker": {
+        "species": "Charizard",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "item": "",
+        "ability": "Blaze",
+        "boosts": {},
+        "status": "",
+        "curHP": 20,
+        "moves": [
+          "Flare Blitz",
+          "Earthquake",
+          "Dragon Claw",
+          "Roost"
+        ]
+      },
+      "defender": {
+        "species": "Rattata",
+        "level": 50,
+        "nature": "Hardy",
+        "evs": {},
+        "ivs": {},
+        "item": "",
+        "ability": "Run Away",
+        "boosts": {},
+        "status": "",
+        "moves": [
+          "Tackle",
+          "Quick Attack",
+          "Bite",
+          "Tail Whip"
+        ]
+      },
+      "field": {
+        "weather": "",
+        "terrain": ""
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "priority_desperation",
+      "label": "Charizard with Quick Attack at 15 HP vs faster Blastoise. AI dead to player. Tests priority +11 path.",
+      "attacker": {
+        "species": "Charizard",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "item": "",
+        "ability": "Blaze",
+        "boosts": {},
+        "status": "",
+        "curHP": 15,
+        "moves": [
+          "Flare Blitz",
+          "Quick Attack",
+          "Dragon Claw",
+          "Air Slash"
+        ]
+      },
+      "defender": {
+        "species": "Blastoise",
+        "level": 50,
+        "nature": "Modest",
+        "evs": {},
+        "ivs": {},
+        "item": "",
+        "ability": "Torrent",
+        "boosts": {},
+        "status": "",
+        "moves": [
+          "Hydro Pump",
+          "Ice Beam",
+          "Dark Pulse",
+          "Aura Sphere"
+        ]
+      },
+      "field": {
+        "weather": "",
+        "terrain": ""
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        0.998046875,
+        0,
+        0,
+        0.0019531250000000004
+      ]
+    },
+    {
+      "name": "offensive_setup",
+      "label": "Charizard with Swords Dance at full HP vs Rattata. Tests offensive setup path.",
+      "attacker": {
+        "species": "Charizard",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "item": "",
+        "ability": "Blaze",
+        "boosts": {},
+        "status": "",
+        "moves": [
+          "Flare Blitz",
+          "Swords Dance",
+          "Dragon Claw",
+          "Air Slash"
+        ]
+      },
+      "defender": {
+        "species": "Rattata",
+        "level": 50,
+        "nature": "Hardy",
+        "evs": {},
+        "ivs": {},
+        "item": "",
+        "ability": "Run Away",
+        "boosts": {},
+        "status": "",
+        "moves": [
+          "Tackle",
+          "Quick Attack",
+          "Bite",
+          "Tail Whip"
+        ]
+      },
+      "field": {
+        "weather": "",
+        "terrain": ""
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        0.9375000000000001,
+        0,
+        0,
+        0.06250000000000001
+      ]
+    },
+    {
+      "name": "status_applying",
+      "label": "Venusaur with Sleep Powder vs Rattata. Tests status-applying move path.",
+      "attacker": {
+        "species": "Venusaur",
+        "level": 50,
+        "nature": "Modest",
+        "evs": {},
+        "ivs": {},
+        "item": "",
+        "ability": "Overgrow",
+        "boosts": {},
+        "status": "",
+        "moves": [
+          "Sleep Powder",
+          "Sludge Bomb",
+          "Giga Drain",
+          "Earth Power"
+        ]
+      },
+      "defender": {
+        "species": "Rattata",
+        "level": 50,
+        "nature": "Hardy",
+        "evs": {},
+        "ivs": {},
+        "item": "",
+        "ability": "Run Away",
+        "boosts": {},
+        "status": "",
+        "moves": [
+          "Tackle",
+          "Quick Attack",
+          "Bite",
+          "Tail Whip"
+        ]
+      },
+      "field": {
+        "weather": "",
+        "terrain": ""
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        0,
+        0.5625,
+        0.43750000000000006,
+        0
+      ]
+    },
+    {
+      "name": "trapping_move",
+      "label": "Charizard with Fire Spin vs Rattata. Tests trapping move flat bonus path.",
+      "attacker": {
+        "species": "Charizard",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "item": "",
+        "ability": "Blaze",
+        "boosts": {},
+        "status": "",
+        "moves": [
+          "Flare Blitz",
+          "Fire Spin",
+          "Dragon Claw",
+          "Air Slash"
+        ]
+      },
+      "defender": {
+        "species": "Rattata",
+        "level": 50,
+        "nature": "Hardy",
+        "evs": {},
+        "ivs": {},
+        "item": "",
+        "ability": "Run Away",
+        "boosts": {},
+        "status": "",
+        "moves": [
+          "Tackle",
+          "Quick Attack",
+          "Bite",
+          "Tail Whip"
+        ]
+      },
+      "field": {
+        "weather": "",
+        "terrain": ""
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        0.9375000000000001,
+        0,
+        0,
+        0.06250000000000001
+      ]
+    },
+    {
+      "name": "multi_hit",
+      "label": "Breloom with Bullet Seed vs Rattata. Tests multi-hit damage multiplication path.",
+      "attacker": {
+        "species": "Breloom",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "item": "",
+        "ability": "Technician",
+        "boosts": {},
+        "status": "",
+        "moves": [
+          "Bullet Seed",
+          "Mach Punch",
+          "Spore",
+          "Rock Tomb"
+        ]
+      },
+      "defender": {
+        "species": "Rattata",
+        "level": 50,
+        "nature": "Hardy",
+        "evs": {},
+        "ivs": {},
+        "item": "",
+        "ability": "Run Away",
+        "boosts": {},
+        "status": "",
+        "moves": [
+          "Tackle",
+          "Quick Attack",
+          "Bite",
+          "Tail Whip"
+        ]
+      },
+      "field": {
+        "weather": "",
+        "terrain": ""
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        0,
+        1.0000000000000004,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "reflect_screen",
+      "label": "Charizard vs Rattata with Reflect on player side. Tests screen damage reduction affecting move choice.",
+      "attacker": {
+        "species": "Charizard",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "item": "",
+        "ability": "Blaze",
+        "boosts": {},
+        "status": "",
+        "moves": [
+          "Flare Blitz",
+          "Earthquake",
+          "Dragon Claw",
+          "Air Slash"
+        ]
+      },
+      "defender": {
+        "species": "Rattata",
+        "level": 50,
+        "nature": "Hardy",
+        "evs": {},
+        "ivs": {},
+        "item": "",
+        "ability": "Run Away",
+        "boosts": {},
+        "status": "",
+        "moves": [
+          "Tackle",
+          "Quick Attack",
+          "Bite",
+          "Tail Whip"
+        ]
+      },
+      "field": {
+        "weather": "",
+        "terrain": "",
+        "defenderSide": {
+          "isReflect": true
+        }
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "burn_penalty",
+      "label": "Burned Charizard vs Rattata. Tests that physical damage halving affects move choice.",
+      "attacker": {
+        "species": "Charizard",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "item": "",
+        "ability": "Blaze",
+        "boosts": {},
+        "status": "brn",
+        "moves": [
+          "Flare Blitz",
+          "Earthquake",
+          "Dragon Claw",
+          "Air Slash"
+        ]
+      },
+      "defender": {
+        "species": "Rattata",
+        "level": 50,
+        "nature": "Hardy",
+        "evs": {},
+        "ivs": {},
+        "item": "",
+        "ability": "Run Away",
+        "boosts": {},
+        "status": "",
+        "moves": [
+          "Tackle",
+          "Quick Attack",
+          "Bite",
+          "Tail Whip"
+        ]
+      },
+      "field": {
+        "weather": "",
+        "terrain": ""
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "high_crit_super_effective",
+      "label": "Kabutops Stone Edge vs Pidgeot. Tests high-crit + super-effective bonus path.",
+      "attacker": {
+        "species": "Kabutops",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "item": "",
+        "ability": "Swift Swim",
+        "boosts": {},
+        "status": "",
+        "moves": [
+          "Stone Edge",
+          "Waterfall",
+          "Aqua Jet",
+          "Swords Dance"
+        ]
+      },
+      "defender": {
+        "species": "Pidgeot",
+        "level": 50,
+        "nature": "Timid",
+        "evs": {},
+        "ivs": {},
+        "item": "",
+        "ability": "Big Pecks",
+        "boosts": {},
+        "status": "",
+        "moves": [
+          "Hurricane",
+          "U-turn",
+          "Roost",
+          "Heat Wave"
+        ]
+      },
+      "field": {
+        "weather": "",
+        "terrain": ""
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "speed_reduction",
+      "label": "Glaceon Icy Wind vs Charizard. AI slower. Tests speed-reduction move bonus path.",
+      "attacker": {
+        "species": "Glaceon",
+        "level": 50,
+        "nature": "Modest",
+        "evs": {},
+        "ivs": {},
+        "item": "",
+        "ability": "Ice Body",
+        "boosts": {},
+        "status": "",
+        "moves": [
+          "Icy Wind",
+          "Ice Beam",
+          "Shadow Ball",
+          "Water Pulse"
+        ]
+      },
+      "defender": {
+        "species": "Charizard",
+        "level": 50,
+        "nature": "Adamant",
+        "evs": {},
+        "ivs": {},
+        "item": "",
+        "ability": "Blaze",
+        "boosts": {},
+        "status": "",
+        "moves": [
+          "Flare Blitz",
+          "Earthquake",
+          "Dragon Claw",
+          "Air Slash"
+        ]
+      },
+      "field": {
+        "weather": "",
+        "terrain": ""
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        0.39416666666666667,
+        0.5607291666666667,
+        0,
+        0.04510416666666667
+      ]
+    },
+    {
+      "name": "future_sight",
+      "label": "Alakazam Future Sight vs Rattata. Tests Future Sight bonus path.",
+      "attacker": {
+        "species": "Alakazam",
+        "level": 50,
+        "nature": "Modest",
+        "evs": {},
+        "ivs": {},
+        "item": "",
+        "ability": "Magic Guard",
+        "boosts": {},
+        "status": "",
+        "moves": [
+          "Future Sight",
+          "Psychic",
+          "Shadow Ball",
+          "Focus Blast"
+        ]
+      },
+      "defender": {
+        "species": "Rattata",
+        "level": 50,
+        "nature": "Hardy",
+        "evs": {},
+        "ivs": {},
+        "item": "",
+        "ability": "Run Away",
+        "boosts": {},
+        "status": "",
+        "moves": [
+          "Tackle",
+          "Quick Attack",
+          "Bite",
+          "Tail Whip"
+        ]
+      },
+      "field": {
+        "weather": "",
+        "terrain": ""
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": false,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        0.21333333333333335,
+        0.39333333333333337,
+        0,
+        0.39333333333333337
+      ]
+    },
+    {
+      "name": "lillipup_switch_in_sand_attack_tie_split",
+      "label": "D-0048 follow-up: Lillipup hits full HP at its switch-in vs Calvin Chimchar. Overlapping Tackle/Bite roll spreads tie at the HD layer and split selection, so the default +6 Sand Attack must not swallow the branch. Upstream per calvin parity: Sand Attack 23.59%.",
+      "attacker": {
+        "species": "Lillipup",
+        "level": 6,
+        "nature": "Bashful",
+        "evs": {},
+        "ivs": {},
+        "item": "",
+        "ability": "Vital Spirit",
+        "boosts": {},
+        "status": "",
+        "moves": [
+          "Tackle",
+          "Bite",
+          "Sand Attack"
+        ]
+      },
+      "defender": {
+        "species": "Chimchar",
+        "level": 12,
+        "nature": "Hardy",
+        "evs": {},
+        "ivs": {},
+        "item": "",
+        "ability": "Blaze",
+        "boosts": {},
+        "status": "",
+        "moves": [
+          "Mach Punch",
+          "Ember",
+          "Leer",
+          "Scratch"
+        ]
+      },
+      "field": {
+        "weather": "",
+        "terrain": ""
+      },
+      "aiOptions": {
+        "firstTurnOutAiOpt": true,
+        "suckerPunchAiOpt": false,
+        "lastMonAiOpt": false,
+        "playerLastMonAiOpt": false,
+        "playerCharmedOrConfusedAiOpt": false,
+        "tauntAiOpt": false,
+        "imprisonAiOpt": false,
+        "encoreAiOpt": false,
+        "playerFirstTurnOutAiOpt": false,
+        "magnetRiseAiOpt": false,
+        "playerMagnetRisenAiOpt": false,
+        "playerGroundedAiOpt": false,
+        "protectIncentiveAiOpt": false,
+        "protectDisincentiveAiOpt": false,
+        "protectLastAiOpt": false,
+        "protectLastTwoAiOpt": false,
+        "enableDebugLogging": false
+      },
+      "expected": [
+        0.3832031250000001,
+        0.38085937500000006,
+        0.23593750000000002
+      ]
+    }
+  ]
+}
