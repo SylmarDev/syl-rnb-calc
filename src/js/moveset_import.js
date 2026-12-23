@@ -228,7 +228,7 @@ function statToLegacyStat(stat) {
 	}
 }
 
-function getStats(currentPoke, rows, offset) {
+function getStats(currentPoke, rows, offset, end) {
 	currentPoke.nature = "Serious";
 	var currentEV;
 	var currentIV;
@@ -236,7 +236,7 @@ function getStats(currentPoke, rows, offset) {
 	var currentTeraType;
 	var currentNature;
 	currentPoke.level = 100;
-	for (var x = offset; x < offset + 9; x++) {
+	for (var x = offset; x < offset + 9 && x < end; x++) {
 		var currentRow = rows[x] ? rows[x].split(/[/:]/) : '';
 		var evs = {};
 		var ivs = {};
@@ -292,10 +292,10 @@ function getItem(currentRow, j) {
 	}
 }
 
-function getMoves(currentPoke, rows, offset) {
+function getMoves(currentPoke, rows, offset, end) {
 	var movesFound = false;
 	var moves = [];
-	for (var x = offset; x < offset + 12; x++) {
+	for (var x = offset; x < offset + 12 && x < end; x++) {
 		if (rows[x]) {
 			if (rows[x][0] == "-") {
 				movesFound = true;
@@ -414,10 +414,23 @@ function addSets(pokes, name) {
 					currentPoke.nameProp = name;
 				}
 				currentPoke.isCustomSet = true;
+				// bound the getStats/getMoves scan at the next mon header so a
+				// short block (<3 moves) can't steal the next mon's Ability/Level
+				var blockEnd = rows.length;
+				for (var j2 = i + 1; j2 < rows.length; j2++) {
+					var nextParts = rows[j2].split(/[()@]/);
+					for (var k2 = 0; k2 < nextParts.length; k2++) {
+						if (calc.SPECIES[9][checkExeptions(nextParts[k2].trim())] !== undefined) {
+							blockEnd = j2;
+							break;
+						}
+					}
+					if (blockEnd !== rows.length) break;
+				}
 				currentPoke.ability = getAbility(rows[i + 1].split(":"));
 				currentPoke.teraType = getTeraType(rows[i + 1].split(":"));
-				currentPoke = getStats(currentPoke, rows, i + 1);
-				currentPoke = getMoves(currentPoke, rows, i);
+				currentPoke = getStats(currentPoke, rows, i + 1, blockEnd);
+				currentPoke = getMoves(currentPoke, rows, i, blockEnd);
 				addToDex(currentPoke);
 				addBoxed(currentPoke);
 				addedpokes++;
