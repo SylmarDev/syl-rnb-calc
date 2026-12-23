@@ -70,4 +70,5 @@ const CHANGELOG = [
     new ChangelogLine(3, 3, 4, "Burn Up fixed to not be considered when user not a fire type"),
     new ChangelogLine(3, 3, 5, "Fixed Counter/Mirror Coat considering focus sash/sturdy for some checks but not others, and getting seen as status moves with no damage rolls. Fixed Grassy Glide not getting fast kill bonuses in HDM/Kill bonus checks, only the +11 from Prio when dead to player"),
     new ChangelogLine(3, 4, 0, "Fixed Explosion/Self-Destruct/Misty Explosion not halving defenses when checking damage rolls (thanks shucabewy), created test suite to hopefully prevent regression changes"),
+    new ChangelogLine(3, 4, 1, "Fixed chrome auto-refresh colors breaking, fixed moveset uploads with line gaps not taking all moves and <i> hopefully</i> the ability drift on set upload.")
 ];

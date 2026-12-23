@@ -8,9 +8,7 @@ const corpus = JSON.parse(
 ) as {cases: CorpusCase[]};
 
 test.each(corpus.cases)('$name', caze => {
-  const actual = generateMoveDist(buildDamageResults(caze), caze.aiOptions);
-  expect(actual).toHaveLength(caze.expected.length);
-  actual.forEach((value, i) => expect(value).toBeCloseTo(caze.expected[i], 12));
+  expect(generateMoveDist(buildDamageResults(caze), caze.aiOptions)).toEqual(caze.expected);
 });
 
 // slop edge-case tests from simulator

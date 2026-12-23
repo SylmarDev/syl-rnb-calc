@@ -396,7 +396,7 @@ function updateDex(customsets) {
 }
 
 function addSets(pokes, name) {
-	var rows = pokes.split("\n");
+	var rows = pokes.split("\n").filter(function (row) { return row.trim() !== ""; });
 	var currentRow;
 	var currentPoke;
 	var addedpokes = 0;
