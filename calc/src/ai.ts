@@ -14,7 +14,9 @@ interface KVP {
     value: number
 }
 
-const trappingMoveNames: string[] = ['Whirlpool', 'Fire Spin', 'Sand Tomb', 'Magma Storm', 'Infestation', 'Wrap', 'Bind'];
+const trappingMoveNames: string[] = [
+    'Whirlpool', 'Fire Spin', 'Sand Tomb', 'Magma Storm', 'Infestation', 'Wrap', 'Bind'
+];
 const highCritRatioMoveNames: string[] = [
         "Aeroblast", "Air Cutter", "Attack Order",
         "Blaze Kick", "Crabhammer", "Cross Chop", "Cross Poison", "Drill Run",
@@ -22,7 +24,8 @@ const highCritRatioMoveNames: string[] = [
         "Razor Leaf", "Razor Wind", "Shadow Claw", "Sky Attack", "Slash",
         "Spacial Rend", "Stone Edge"
 ];
-const twoHitMoves: string[] = ["Bonemerang", "Double Hit", "Double Iron Bash", "Double Kick", "Dragon Darts",
+const twoHitMoves: string[] = [
+    "Bonemerang", "Double Hit", "Double Iron Bash", "Double Kick", "Dragon Darts",
     "Dual Chop", "Dual Wingbeat", "Gear Grind", "Tachyon Cutter", "Twin Beam", "Twineedle"
 ];
 const threeHitMoves: string[] = [
@@ -30,12 +33,13 @@ const threeHitMoves: string[] = [
     "Fury Attack", "Icicle Spear", "Pin Missile", "Rock Blast", "Scale Shot", "Spike Cannon",
     "Surging Strikes", "Tail Slap", "Triple Dive", "Water Shuriken"
 ];
-const zeroBPButNotStatus: string[] = ["(No Move)", "Electro Ball", "Metal Burst", "Endeavor", "Bide",
-     "Seismic Toss", "Punishment", "Flail", "Reversal", "Gyro Ball", "Magnitude", "Heat Crash",
-      "Heavy Slam", "Present", "Natural Gift", "Beat Up", "Fissure", "Guillotine", "Horn Drill", "Super Fang",
-      "Low Kick", "Sheer Cold", "Final Gambit", "Mirror Coat", "Nature's Madness", "Psywave", "Night Shade", "Dragon Rage",
-      "Sonic Boom", "Spit Up", "Trump Card", "Grass Knot", "Wring Out", "Nature Power", "Pain Split",
-      "Return"
+const zeroBPButNotStatus: string[] = [
+    "(No Move)", "Electro Ball", "Metal Burst", "Endeavor", "Bide", "Seismic Toss",
+    "Punishment", "Flail", "Reversal", "Gyro Ball", "Magnitude", "Heat Crash",
+    "Heavy Slam", "Present", "Natural Gift", "Beat Up", "Fissure", "Guillotine", "Horn Drill",
+    "Super Fang", "Low Kick", "Sheer Cold", "Final Gambit", "Mirror Coat",
+    "Nature's Madness", "Psywave", "Night Shade", "Dragon Rage", "Sonic Boom", "Spit Up",
+    "Trump Card", "Grass Knot", "Wring Out", "Nature Power", "Pain Split", "Return"
 ];
 const soundMoves: string[] = ["Boomburst", "Bug Buzz", "Chatter",
         "Clanging Scales", "Clangorous Soul", "Clangorous Soulblaze",
@@ -50,20 +54,22 @@ const offensiveSetup: string[] = [
     "Sharpen", "Meditate", "Hone Claws", "Charge Beam", "Power-Up Punch",
     "Swords Dance", "Howl", "Dragon Dance", "Hone Claws",
     "Growth"
-]; // removing tail glow, nasty plot and work up because they are offensive setup but they have their own section
+]; // omits Tail Glow, Nasty Plot, Work Up: offensive setup handled separately
 // TODO: test tail glow
 const defensiveSetup: string[] = [
     "Acid Armor", "Barrier", "Cotton Guard", "Harden", "Iron Defense",
     "Stockpile", "Cosmic Power"
 ];
 const powderMoves: string[] = [
-    "Cotton Spore", "Magic Powder", "Poison Powder", "Powder", "Rage Powder", "Sleep Powder", "Spore", "Stun Spore"
+    "Cotton Spore", "Magic Powder", "Poison Powder", "Powder", "Rage Powder", "Sleep Powder",
+    "Spore", "Stun Spore"
 ];
 const statusApplyingMoves: string[] = [
     "Grass Whistle", "Sleep Powder", "Lovely Kiss", "Spore"
 ];
 const defrostingMoves: string[] = [
-    "Burn Up", "Flame Wheel", "Flare Blitz", "Fusion Flare", "Pyro Ball", "Sacred Fire", "Scald", "Scorching Sands", "Steam Eruption"
+    "Burn Up", "Flame Wheel", "Flare Blitz", "Fusion Flare", "Pyro Ball", "Sacred Fire", "Scald",
+    "Scorching Sands", "Steam Eruption"
 ];
 const guaranteedCritMoves: string[] = [
   "Flower Trick", "Frost Breath", "Storm Throw", "Surging Strikes", "Wicked Blow", "Zippy Zap"
@@ -242,7 +248,8 @@ function computeDistribution(array: number[]): { [key: number]: number } {
 
     sortedArray.forEach(value => {
         if (!(value in distribution)) {
-            distribution[value] = sortedArray.filter(v => v === value).length / totalCount; // Store distribution value
+            // Store distribution value
+            distribution[value] = sortedArray.filter(v => v === value).length / totalCount;
         }
     });
 
@@ -503,7 +510,8 @@ function shouldAIRecover(aiMon: Pokemon, recoveryPercentage: number,
 
     if (aiFaster) {
         const playerCanKillAI = playerMaxRoll >= aiMonCurrentHP;
-        const playerCanKillAIAfterRecovery = playerMaxRoll >= Math.min(aiMonCurrentHP + aiRecoveredHP, aiMonMaxHP);
+        const playerCanKillAIAfterRecovery =
+            playerMaxRoll >= Math.min(aiMonCurrentHP + aiRecoveredHP, aiMonMaxHP);
         if (playerCanKillAI && !playerCanKillAIAfterRecovery) {
             return 1;
         }
@@ -529,8 +537,13 @@ function shouldAIRecover(aiMon: Pokemon, recoveryPercentage: number,
     return 0;
 }
 
-function isSuperEffective(move: Move, monTypes: I.TypeName[], gravity: boolean = false, ringTarget: boolean = false) {
-    const type1Effectiveness = getMoveEffectiveness(move.gen, move, monTypes[0], false, gravity, ringTarget);
+function isSuperEffective(
+    move: Move,
+    monTypes: I.TypeName[],
+    gravity: boolean = false,
+    ringTarget: boolean = false) {
+    const type1Effectiveness = getMoveEffectiveness(
+        move.gen, move, monTypes[0], false, gravity, ringTarget);
     const type2Effectiveness = monTypes[1] as string != "" ?
         getMoveEffectiveness(move.gen, move, monTypes[1], false, gravity, ringTarget) :
         1;
@@ -541,9 +554,13 @@ function isSuperEffective(move: Move, monTypes: I.TypeName[], gravity: boolean =
 
 // takes moveKVPs, 1 Key Value Pair, {key: "Move1:0/Move2:6/Move3:0/Move4:0", value: 1}
 // takes moveStringsToAdd, an array of objects, [{move: Move3, score: 8, rate: 0.37}]
-// returns a new list of KVP's, [{key: "Move1:0/Move2:6/Move3:0/Move4:0", value: 0.63}, {key: "Move1:0/Move2:6/Move3:8/Move4:0", value: 0.37}]
-function updateMoveKVPWithMoveStrings(moveKVPs: KVP[], moveStringToAdd: { move: string, score: number, rate: number }): KVP[] {
-    // populate moveStringsToAdd to every score from that array to every instance of that move in moveKVPs
+// returns a new list of KVP's, e.g.:
+// [{key: "Move1:0/Move2:6/Move3:0/Move4:0", value: 0.63},
+//  {key: "Move1:0/Move2:6/Move3:8/Move4:0", value: 0.37}]
+function updateMoveKVPWithMoveStrings(
+    moveKVPs: KVP[],
+    moveStringToAdd: { move: string, score: number, rate: number }): KVP[] {
+    // apply moveStringsToAdd to every matching move in moveKVPs
     let newKvps: KVP[] = []; // [{key: "Move1:0/Move2:6/Move3:0/Move4:0", value: 1}]
 
     // return if there's no point in running this
@@ -614,7 +631,7 @@ function calculateHighestDamage(moves: any[], firstTurnOut: boolean): KVP[] {
     // console.log(moves); // DEBUG
 
     // Damaging Trapping Moves should always come back as -1 damage
-    // TODO: use this for later if you need to iterate on other things, but for now this isn't nessesary
+    // TODO: use this later if you need to iterate on other things, but for now it isn't necessary
     /*
     let newMoves: any[] = [];
     moves.forEach((move, i) => {
@@ -628,11 +645,12 @@ function calculateHighestDamage(moves: any[], firstTurnOut: boolean): KVP[] {
     moves = newMoves; */
 
     // But ^^^ is how you would change a moves damage if you artificially needed to set it to 0.
-    // TODO: consider using above code to turn off crits except for cases where Crit should be turned on
+    // TODO: consider using above code to turn off crits except where Crit should be on
 
     // console.log(moves); // DEBUG
 
-    let arrays = moves.map(move => move.damageRolls().map((roll: number) => Math.min(p1CurrentHealth, roll)));
+    let arrays = moves.map(move => move.damageRolls().map(
+        (roll: number) => Math.min(p1CurrentHealth, roll)));
     let aiFaster = aiMovesFirst(moves);
 
     // list of damage distributions for the move
@@ -645,14 +663,16 @@ function calculateHighestDamage(moves: any[], firstTurnOut: boolean): KVP[] {
     // move distributions is a list of 4 dictionaries, each with an int key and number value
     // we want to get all possible combinations of keys from each dictionary
 
-    let allChoices = cartesian(moveDistributions.map(distribution => objectEntriesIntKeys(distribution)));
+    let allChoices = cartesian(
+        moveDistributions.map(distribution => objectEntriesIntKeys(distribution)));
 
     // console.log(allChoices); // debug
 
     function considerForHighestDamage(move: Move, firstTurnOut: boolean): boolean {
         return !(move.category === "Status" ||
             isNamed(move.name, "Explosion", "Final Gambit", "Rollout", "Misty Explosion",
-            "Self-Destruct", "Relic Song", "Meteor Beam", "Future Sight", "Counter", "Mirror Coat") ||
+            "Self-Destruct", "Relic Song", "Meteor Beam", "Future Sight", "Counter",
+            "Mirror Coat") ||
             isTrapping(move) ||
             (!firstTurnOut && isNamed(move.name, "Fake Out", "First Impression"))
         );
@@ -711,7 +731,8 @@ function calculateHighestDamage(moves: any[], firstTurnOut: boolean): KVP[] {
 
                // skip these moves entirely
                if (moves[i].move.category === "Status" ||
-                isNamed(moveName, "Explosion", "Final Gambit", "Rollout", "Misty Explosion", "Self-Destruct"))
+                isNamed(moveName, "Explosion", "Final Gambit", "Rollout", "Misty Explosion",
+                    "Self-Destruct"))
                 {
                     moveBonuses.push(0);
                     i++;
@@ -719,7 +740,8 @@ function calculateHighestDamage(moves: any[], firstTurnOut: boolean): KVP[] {
                 }
 
                 // these still get kill bonuses
-                if (isNamed(moveName, "Relic Song", "Meteor Beam", "Future Sight") || isTrapping(moves[i].move)) {
+                if (isNamed(moveName, "Relic Song", "Meteor Beam", "Future Sight") ||
+                    isTrapping(moves[i].move)) {
                     moveBonuses.push(moveBonus);
                     i++;
                     continue;
@@ -756,9 +778,9 @@ function calculateHighestDamage(moves: any[], firstTurnOut: boolean): KVP[] {
 
        let keyStringsWithProbs: { keyString: string, prob: number }[] = [];
 
-       // Build keyStrings if multiple highest damage moves, generate multiple strings with split probabilities
+       // Build keyStrings for multiple highest damage moves using split probabilities
        if (highestDamageIndexes.length === 0) {
-           // No highest damage move (all moves skipped/excluded) - build single keyString w/ moveBonuses
+           // No highest damage move (all skipped) - build single keyString w/ moveBonuses
            let keyString = "";
            for (let i = 0; i < keys.length; i++) {
                if (keyString != "") {
@@ -789,11 +811,13 @@ function calculateHighestDamage(moves: any[], firstTurnOut: boolean): KVP[] {
                    let key = keys[i];
 
                 // Only the selected highest damage move gets HD+ marking
-                // If multiple moves kill they are both HD, else force choose the one. Chk highestDamageIndexes to continue to exclude
-                // boom and other edge cases defined above
-                if ((hdmKills && key === maximumKey && highestDamageIndexes.includes(i)) || i === selectedHighestIdx) {
+                // If multiple moves kill they are both HD, else force choose the one.
+                // Check highestDamageIndexes for exclusions defined above
+                if ((hdmKills && key === maximumKey && highestDamageIndexes.includes(i)) ||
+                    i === selectedHighestIdx) {
                     keyString += `${moveName}:HD+${moveBonus}`;
-                } else if (key === maximumKey && highestDamageIndexes.includes(i)) { // only go here if HDM doesn't kill
+                } else if (key === maximumKey && highestDamageIndexes.includes(i)) {
+                    // only go here if HDM doesn't kill
                     keyString += `${moveName}:HD+0`;
                 } else if (moveBonus > 0) {
                     keyString += `${moveName}:${moveBonus}`;
@@ -830,7 +854,8 @@ function calculateHighestDamage(moves: any[], firstTurnOut: boolean): KVP[] {
 
     for (const probability of probabilities) {
         if (probability.key.includes("HD")) {
-            updateProbabilityWithVariance(probabilitiesWithVariance, probability.key, probability.value);
+            updateProbabilityWithVariance(
+                probabilitiesWithVariance, probability.key, probability.value);
         } else {
             addOrUpdateProbability(probabilitiesWithVariance, probability.key, probability.value);
         }
@@ -858,7 +883,10 @@ function calculateHighestDamage(moves: any[], firstTurnOut: boolean): KVP[] {
 
         moveArr.forEach((moveScoreString, index) => {
             const move = moves[index].move;
-            if (isHighCritRate(move.name) && isSuperEffective(move, moves[index].defender.types, moves[0].field.isGravity, moves[index].defender.item == "Ring Target")) {
+            if (isHighCritRate(move.name) &&
+                isSuperEffective(
+                    move, moves[index].defender.types, moves[0].field.isGravity,
+                    moves[index].defender.item == "Ring Target")) {
                 moveStringsToAdd.push({move: move.name, score: 1, rate: 0.5});
             }
         });
@@ -881,7 +909,8 @@ function calculateHighestDamage(moves: any[], firstTurnOut: boolean): KVP[] {
  * @param {any[]} damageResults - damageResults of current calc state
  * @returns {number[]} The move distribution.
  */
-export function generateMoveDist(damageResults: any[], aiOptions: {[key: string]: boolean }): number[] {
+export function generateMoveDist(
+    damageResults: any[], aiOptions: {[key: string]: boolean }): number[] {
     // DEBUG
     // console.log(damageResults);
     // console.log(aiOptions);
@@ -898,7 +927,7 @@ export function generateMoveDist(damageResults: any[], aiOptions: {[key: string]
     });
 
     // handle multi-hit moves
-    // not making this into a function because passing moves to a function will mess up the functionality
+    // not a function because passing moves to a function would mess up the functionality
     // we will live with the code duplication and get through it together
     if (movesetHasMultiHitMove(moves)) {
         moves.forEach((move, i) => {
@@ -923,7 +952,8 @@ export function generateMoveDist(damageResults: any[], aiOptions: {[key: string]
     // iterate through player moves, get highest damaging roll
     let playerHighestRoll = 0;
     damageResults[0].forEach((move: {damage: number[], move: any, attacker: any}, i: number) => {
-        let playerDamageRoll: number = typeof move.damage === 'number' ? move.damage : move.damage[move.damage.length-1];
+        let playerDamageRoll: number =
+            typeof move.damage === 'number' ? move.damage : move.damage[move.damage.length-1];
 
         if (movesetHasMultiHitMove(playerMoves)) {
             const multiHit: number = getMultiHitCount(move.move);
@@ -939,8 +969,10 @@ export function generateMoveDist(damageResults: any[], aiOptions: {[key: string]
             }
         }
 
-        // considers explosion, self-destruct, and misty explosion as not halving defenses when checking damage roll
-        if (move.move.name == "Explosion" || move.move.name == "Self-Destruct" || move.move.name == "Misty Explosion") {
+        // considers explosion, self-destruct, and misty explosion as not halving defenses
+        // when checking damage roll
+        if (move.move.name == "Explosion" || move.move.name == "Self-Destruct" ||
+            move.move.name == "Misty Explosion") {
             playerDamageRoll = Math.trunc(playerDamageRoll * .5)
         }
 
@@ -965,8 +997,10 @@ export function generateMoveDist(damageResults: any[], aiOptions: {[key: string]
     const playerAbility = moves[0].defender.moves[0].ability; // ugly but works
     const aiTypes: string[] = moves[0].attacker.types;
     const aiAbility = moves[0].move.ability;
-    const playerHealthPercentage = Math.trunc((moves[0].defender.originalCurHP / moves[0].defender.stats.hp) * 100);
-    const aiHealthPercentage = Math.trunc((moves[0].attacker.originalCurHP / moves[0].attacker.stats.hp) * 100);
+    const playerHealthPercentage =
+        Math.trunc((moves[0].defender.originalCurHP / moves[0].defender.stats.hp) * 100);
+    const aiHealthPercentage =
+        Math.trunc((moves[0].attacker.originalCurHP / moves[0].attacker.stats.hp) * 100);
     const aiMaxedOutAttack = moves[0].attacker.boosts.atk == 6;
     const aiMonName = moves[0].attacker.name;
     const aiItem = moves[0].attacker.item;
@@ -977,13 +1011,16 @@ export function generateMoveDist(damageResults: any[], aiOptions: {[key: string]
     const aiLightScreen = moves[0].field.attackerSide.isLightScreen;
     const aiHasTailwind = moves[0].field.attackerSide.isTailwind;
     const terrain = moves[0].field.terrain;
-    const aiSlowerButFasterAfterPara = !aiFaster && moves[0].attacker.stats.spe > Math.trunc(moves[0].defender.stats.spe / 4);
+    const aiSlowerButFasterAfterPara = !aiFaster &&
+        moves[0].attacker.stats.spe > Math.trunc(moves[0].defender.stats.spe / 4);
     const trickRoomUp = moves[0].field.isTrickRoom;
     const playerLeechSeeded = moves[0].field.defenderSide.isSeeded;
-    const aiHasAnyStatRaised = Object.values(moves[0].attacker.boosts).some(value => (value as number) > 0);
+    const aiHasAnyStatRaised =
+        Object.values(moves[0].attacker.boosts).some(value => (value as number) > 0);
     const weather = moves[0].field.weather;
     const playerHasStatusMove = playerMoves.some(x => getMoveIsStatus(x.move.name, x.move.bp));
-    const aiHasStatusMove = moves.some(x => getMoveIsStatus(x.move.name, x.move.bp)); // AI has at least 1 status move
+    const aiHasStatusMove = moves.some(
+        x => getMoveIsStatus(x.move.name, x.move.bp)); // AI has at least 1 status move
     // TODO: create this and use where applicable
     // TODO: add thaw moves + recharging, loafing around due to truant
     const playerIncapacitated = playerMon.status == "frz" || playerMon.status == "slp";
@@ -1003,7 +1040,8 @@ export function generateMoveDist(damageResults: any[], aiOptions: {[key: string]
     const encoreIncentive = aiOptions["encoreAiOpt"];
     const playerFirstTurnOut = aiOptions["playerFirstTurnOutAiOpt"]; // or encored
     const aiMagnetRisen = aiOptions["magnetRiseAiOpt"];
-    const playerMagnetRisen = aiOptions["playerMagnetRisenAiOpt"]; // unused, that's not good. TODO: investigate
+    // unused, that's not good. TODO: investigate
+    const playerMagnetRisen = aiOptions["playerMagnetRisenAiOpt"];
     const playerGrounded = aiOptions["playerGroundedAiOpt"];
 
     // protect yayyy
@@ -1050,10 +1088,11 @@ export function generateMoveDist(damageResults: any[], aiOptions: {[key: string]
             // this just checks sum of damageRolls to make sure it's a positive number
             const anyValidDamageRolls = damageRolls.reduce((a: number, b: number) => a + b, 0) > 0;
             const currentMoveCanKill = highestRoll >= moves[index].defender.originalCurHP;
-            const moveIsStatus = getMoveIsStatus(moveName, move.bp); // can't believe I didn't think of this till now
+            // didn't think of this till now
+            const moveIsStatus = getMoveIsStatus(moveName, move.bp);
 
             // TODO: Need to go through and add anyValidDamageRolls to a lot of these checks
-            // TODO: This function can probably use continues, so I probably should do that for performance lol
+            // TODO: This function could use continues for performance
 
             if (!moveIsStatus && !anyValidDamageRolls &&
                  !["Counter", "Mirror Coat"].includes(moveName)) {
@@ -1069,7 +1108,8 @@ export function generateMoveDist(damageResults: any[], aiOptions: {[key: string]
             // Damaging Priority moves
             // if AI is dead to player mon and slower,
             // all attacking moves with priority get an additional +11
-            const moveHasPriority = move.priority > 0 || (moveName == "Grassy Glide" && terrain == "Grassy");
+            const moveHasPriority = move.priority > 0 ||
+                (moveName == "Grassy Glide" && terrain == "Grassy");
             if (moveHasPriority && !aiFaster && aiDeadToPlayer && anyValidDamageRolls) {
                 moveStringsToAdd.push({
                     move: moveName,
@@ -1104,10 +1144,12 @@ export function generateMoveDist(damageResults: any[], aiOptions: {[key: string]
 
             // Damaging speed reduction moves
             // Only applied if not highest damage already
-            const isDamagingSpeedReducing = moveName == "Icy Wind" || moveName == "Electroweb" || moveName == "Rock Tomb"
-            || moveName == "Mud Shot" || moveName == "Low Sweep" || moveName == "Bulldoze";
+            const isDamagingSpeedReducing = moveName == "Icy Wind" || moveName == "Electroweb" ||
+                moveName == "Rock Tomb" || moveName == "Mud Shot" || moveName == "Low Sweep" ||
+                moveName == "Bulldoze";
             if (isDamagingSpeedReducing && moveScore == 0 && anyValidDamageRolls) {
-                if (playerAbility != "Contrary" && playerAbility != "Clear Body" && playerAbility != "White Smoke" && !aiFaster) {
+                if (playerAbility != "Contrary" && playerAbility != "Clear Body" &&
+                    playerAbility != "White Smoke" && !aiFaster) {
                     moveStringsToAdd.push({
                         move: moveName,
                         score: 6,
@@ -1126,12 +1168,17 @@ export function generateMoveDist(damageResults: any[], aiOptions: {[key: string]
             // Damaging Atk/SpAtk reduction moves w/ guaranteed effect
             // TODO: there are probably more
             // scores are additive, so these should stack with kill bonuses
-            if (isNamed(moveName, "Skitter Smack", "Trop Kick", "Snarl", "Mystical Fire", "Breaking Swipe") && moveScore == 0) {
-                const affectedMoveType = moveName == "Trop Kick" || moveName == "Breaking Swipe" ? "Physical" : "Special";
-                const playerHasAnyOfCorrespondingSplit = playerMoves.some(x => x.move.category == affectedMoveType &&
-                    (x.move.bp > 0 || (zeroBPButNotStatus.includes(x.move.name) && x.move.name != "(No Move)")));
+            if (isNamed(moveName, "Skitter Smack", "Trop Kick", "Snarl", "Mystical Fire",
+                "Breaking Swipe") && moveScore == 0) {
+                const affectedMoveType = moveName == "Trop Kick" || moveName == "Breaking Swipe"
+                    ? "Physical" : "Special";
+                const playerHasAnyOfCorrespondingSplit = playerMoves.some(x =>
+                    x.move.category == affectedMoveType &&
+                    (x.move.bp > 0 || (zeroBPButNotStatus.includes(x.move.name) &&
+                        x.move.name != "(No Move)")));
 
-                if (playerAbility != "Contrary" && playerAbility != "Clear Body" && playerAbility != "White Smoke" &&
+                if (playerAbility != "Contrary" && playerAbility != "Clear Body" &&
+                    playerAbility != "White Smoke" &&
                     playerHasAnyOfCorrespondingSplit &&
                     anyValidDamageRolls)
                 {
@@ -1431,7 +1478,7 @@ export function generateMoveDist(damageResults: any[], aiOptions: {[key: string]
                 }
             }
 
-            // Fling, Role Play, doubles weakness policy, magnitude, eq is just for doubles, so leave it for now
+            // Fling, Role Play, doubles weakness policy, magnitude, eq: doubles only for now
 
             // Imprison
             // One move in common +9, else -20
@@ -1468,7 +1515,8 @@ export function generateMoveDist(damageResults: any[], aiOptions: {[key: string]
                         score: 14,
                         rate: 1
                     });
-                } else { // this is important so it doesn't overwrite to +6 whenever we set default to +6
+                } else {
+                    // important so it doesn't overwrite +6 when default is +6
                     moveStringsToAdd.push({
                         move: moveName,
                         score: 0,
@@ -1531,7 +1579,9 @@ export function generateMoveDist(damageResults: any[], aiOptions: {[key: string]
 
             // Fake Out
             if (moveName == "Fake Out") {
-                if (firstTurnOut && (playerAbility != "Shield Dust" && playerAbility != "Inner Focus") && anyValidDamageRolls) {
+                if (firstTurnOut &&
+                    (playerAbility != "Shield Dust" && playerAbility != "Inner Focus") &&
+                    anyValidDamageRolls) {
                     moveStringsToAdd.push({
                         move: moveName,
                         score: 9,
@@ -1558,7 +1608,8 @@ export function generateMoveDist(damageResults: any[], aiOptions: {[key: string]
 
             // Final Gambit
             if (moveName == "Final Gambit") {
-                if (aiFaster && moves[index].attacker.originalCurHP > moves[index].defender.originalCurHP) {
+                if (aiFaster &&
+                    moves[index].attacker.originalCurHP > moves[index].defender.originalCurHP) {
                     moveStringsToAdd.push({
                         move: moveName,
                         score: 8,
@@ -1621,8 +1672,10 @@ export function generateMoveDist(damageResults: any[], aiOptions: {[key: string]
                 } else {
                     let screenScore = 6;
                     const correspondingMoveSplit = moveName == "Reflect" ? "Physical": "Special";
-                    const playerHasAnyOfCorrespondingSplit = playerMoves.some(x => x.move.category == correspondingMoveSplit &&
-                        (x.move.bp > 0 || (zeroBPButNotStatus.includes(x.move.name) && x.move.name != "(No Move)")));
+                    const playerHasAnyOfCorrespondingSplit = playerMoves.some(x =>
+                        x.move.category == correspondingMoveSplit &&
+                        (x.move.bp > 0 || (zeroBPButNotStatus.includes(x.move.name) &&
+                            x.move.name != "(No Move)")));
 
                     if (playerHasAnyOfCorrespondingSplit) {
                         if (aiItem == "Light Clay") {
@@ -1674,9 +1727,11 @@ export function generateMoveDist(damageResults: any[], aiOptions: {[key: string]
             }
 
             // Explosion, Self Destruct, Misty Explosion
-            if (moveName == "Explosion" || moveName == "Self-Destruct" || moveName == "Misty Explosion") {
+            if (moveName == "Explosion" || moveName == "Self-Destruct" ||
+                moveName == "Misty Explosion") {
                 const boomUseless = !anyValidDamageRolls || (aiLastMonOut && !playerLastMonOut);
-                const aiHealthPercentage = Math.trunc((moves[0].attacker.originalCurHP / moves[0].attacker.stats.hp) * 100);
+                const aiHealthPercentage = Math.trunc(
+                    (moves[0].attacker.originalCurHP / moves[0].attacker.stats.hp) * 100);
 
                 if (boomUseless) {
                     moveStringsToAdd.push({
@@ -1721,7 +1776,8 @@ export function generateMoveDist(damageResults: any[], aiOptions: {[key: string]
 
             // Memento
             if (moveName == "Memento") {
-                const aiHealthPercentage = Math.trunc((moves[0].attacker.originalCurHP / moves[0].attacker.stats.hp) * 100);
+                const aiHealthPercentage = Math.trunc(
+                    (moves[0].attacker.originalCurHP / moves[0].attacker.stats.hp) * 100);
                 if (aiLastMonOut) {
                     moveStringsToAdd.push({
                         move: moveName,
@@ -1773,8 +1829,10 @@ export function generateMoveDist(damageResults: any[], aiOptions: {[key: string]
             // Thunder Wave, Stun Spore, Glare, Nuzzle
             const paralyzingMoves = ["Thunder Wave", "Stun Spore", "Nuzzle", "Glare", "Zap Cannon"];
             if (paralyzingMoves.includes(moveName)) {
-                const hexIndex = moves.findIndex(x => x.move.name === "Hex"); // hehe inHEX more like
-                var paraIncentive = aiSlowerButFasterAfterPara || hexIndex != -1 || playerCharmedOrConfused;
+                // hehe inHEX more like
+                const hexIndex = moves.findIndex(x => x.move.name === "Hex");
+                var paraIncentive = aiSlowerButFasterAfterPara || hexIndex != -1 ||
+                    playerCharmedOrConfused;
 
                 if (playerHasStatusCond ||
                     (move.type == "Electric" && (playerTypes.includes("Ground"))) ||
@@ -1815,7 +1873,8 @@ export function generateMoveDist(damageResults: any[], aiOptions: {[key: string]
             // If AI mon or partner has Hex +1
             if (moveName == "Will-O-Wisp") {
                 // any intuitive condition where AI won't click status move
-                if (playerHasStatusCond || playerTypes.findIndex((type: string) => type == "Fire") != -1) {
+                if (playerHasStatusCond ||
+                    playerTypes.findIndex((type: string) => type == "Fire") != -1) {
                     moveStringsToAdd.push({
                         move: moveName,
                         score: -20,
@@ -1830,8 +1889,11 @@ export function generateMoveDist(damageResults: any[], aiOptions: {[key: string]
                     });
 
                     let willOWispScore = 0;
-                    const hexIndex = moves.findIndex(x => x.move.name === "Hex"); // hehe inHEX more like
-                    const physicalIndex = damageResults[0].findIndex((x: { move: { category: string; bp: number }; }) => x.move.category === "Physical" && x.move.bp > 0);
+                    // hehe inHEX more like
+                    const hexIndex = moves.findIndex(x => x.move.name === "Hex");
+                    const physicalIndex = damageResults[0].findIndex(
+                        (x: { move: { category: string; bp: number }; }) =>
+                            x.move.category === "Physical" && x.move.bp > 0);
                     if (hexIndex !== -1) { willOWispScore++; }
                     if (physicalIndex !== -1) { willOWispScore++; }
 
@@ -1858,7 +1920,8 @@ export function generateMoveDist(damageResults: any[], aiOptions: {[key: string]
                         rate: 0.5
                     }]);
                 } else {
-                    if (aiItem == "Iron Ball" || aiItem == "Lagging Tail" || aiItem == "Sticky Barb") {
+                    if (aiItem == "Iron Ball" || aiItem == "Lagging Tail" ||
+                        aiItem == "Sticky Barb") {
                         moveStringsToAdd.push({
                             move: moveName,
                             score: 7,
@@ -1875,9 +1938,12 @@ export function generateMoveDist(damageResults: any[], aiOptions: {[key: string]
             }
 
             // Yawn, Dark Void, Grass Whistle, Sing
-            if (moveName == "Yawn" || moveName == "Dark Void" || moveName == "Grass Whistle" || moveName == "Sing" || moveName == "Hypnosis" || moveName == "Sleep Powder") {
-                const sleepPreventingAbility = playerAbility == "Insomnia" || playerAbility == "Vital Spirit" || playerAbility == "Sweet Veil";
-                if (sleepPreventingAbility || playerHasStatusCond || terrain == "Electric" || terrain == "Misty") {
+            if (moveName == "Yawn" || moveName == "Dark Void" || moveName == "Grass Whistle" ||
+                moveName == "Sing" || moveName == "Hypnosis" || moveName == "Sleep Powder") {
+                const sleepPreventingAbility = playerAbility == "Insomnia" ||
+                    playerAbility == "Vital Spirit" || playerAbility == "Sweet Veil";
+                if (sleepPreventingAbility || playerHasStatusCond || terrain == "Electric" ||
+                    terrain == "Misty") {
                     moveStringsToAdd.push({
                         move: moveName,
                         score: -20,
@@ -1897,12 +1963,15 @@ export function generateMoveDist(damageResults: any[], aiOptions: {[key: string]
                         const dreamEaterIndex = moves.findIndex(x => x.move.name === "Dream Eater");
                         const nightmareIndex = moves.findIndex(x => x.move.name === "Nightmare");
                         const snoreIndex = playerMoves.findIndex(x => x.move.name == "Snore");
-                        const sleepTalkIndex = playerMoves.findIndex(x => x.move.name == "Sleep Talk");
+                        const sleepTalkIndex =
+                            playerMoves.findIndex(x => x.move.name == "Sleep Talk");
 
-                        if ((dreamEaterIndex != -1 || nightmareIndex != -1) && (snoreIndex == -1 && sleepTalkIndex == -1)) { sleepScore++; }
+                        if ((dreamEaterIndex != -1 || nightmareIndex != -1) &&
+                            (snoreIndex == -1 && sleepTalkIndex == -1)) { sleepScore++; }
 
                         // TODO: needs update for doubles one day
-                        const hexIndex = moves.findIndex(x => x.move.name === "Hex"); // hehe inHEX more like
+                        // hehe inHEX more like
+                        const hexIndex = moves.findIndex(x => x.move.name === "Hex");
                         if (hexIndex != -1) { sleepScore++; }
 
                         moveStringsToAdd.push({
@@ -1917,7 +1986,8 @@ export function generateMoveDist(damageResults: any[], aiOptions: {[key: string]
             // Poisoning Moves
             if (isNamed(moveName, "Toxic", "Poison Gas", "Poison Powder")) {
                 if (playerHasStatusCond ||
-                    ((playerTypes.includes("Poison") || playerTypes.includes("Steel")) && aiAbility != "Corrosion")) {
+                    ((playerTypes.includes("Poison") || playerTypes.includes("Steel")) &&
+                        aiAbility != "Corrosion")) {
                     moveStringsToAdd.push({
                         move: moveName,
                         score: -40,
@@ -1936,7 +2006,8 @@ export function generateMoveDist(damageResults: any[], aiOptions: {[key: string]
                         let toxScore = 0;
 
                         if (playerHighestRoll == 0 &&
-                            (movesetHasMoves(moves, "Hex", "Venom Drench") || moves[0].ability == "Merciless")) {
+                            (movesetHasMoves(moves, "Hex", "Venom Drench") ||
+                                moves[0].ability == "Merciless")) {
                             toxScore += 2;
                         }
 
@@ -1962,7 +2033,8 @@ export function generateMoveDist(damageResults: any[], aiOptions: {[key: string]
                 "Bulk Up", "Calm Mind", "Dragon Dance", "Coil", "Hone Claws", "Quiver Dance",
                 "Shift Gear", "Shell Smash", "Growth", "Work Up", "Curse", "No Retreat")) {
                 if (aiDeadToPlayer ||
-                    ((moveName != "Power-Up Punch" && moveName != "Swords Dance" && moveName != "Howl") &&
+                    ((moveName != "Power-Up Punch" && moveName != "Swords Dance" &&
+                        moveName != "Howl") &&
                     playerAbility == "Unaware")) {
                     moveStringsToAdd.push({
                         move: moveName,
@@ -1984,7 +2056,7 @@ export function generateMoveDist(damageResults: any[], aiOptions: {[key: string]
             } else if (moveScore == 0) {
                 // all others that aren't contrary
                 if (isNamed(moveName, ...offensiveSetup)) {
-                    // stop Charge Beam and Power Up Punch from being chosen on ground/ghost types respectively
+                    // stop Charge Beam and Power-Up Punch on ground/ghost types respectively
                     isOffensiveSetup = !(isNamed(moveName, "Charge Beam", "Power-Up Punch") &&
                                             !anyValidDamageRolls);
                 } else if (isNamed(moveName, ...defensiveSetup)) {
@@ -2002,8 +2074,10 @@ export function generateMoveDist(damageResults: any[], aiOptions: {[key: string]
                 // physical
                 // (just leaving curse because we did the ghost type check earlier)
                 if (isNamed(moveName, "Coil", "Bulk Up", "No Retreat", "Curse") || actAsBulkUp) {
-                    if (playerMoves.some(x => x.move.category == "Physical" && !getMoveIsStatus(x.move.name, x.move.bp)) &&
-                        !playerMoves.some(x => x.move.category == "Special" && !getMoveIsStatus(x.move.name, x.move.bp))) {
+                    if (playerMoves.some(x => x.move.category == "Physical" &&
+                        !getMoveIsStatus(x.move.name, x.move.bp)) &&
+                        !playerMoves.some(x => x.move.category == "Special" &&
+                            !getMoveIsStatus(x.move.name, x.move.bp))) {
                         // console.log("is defensive setup"); // DEBUG
                         isDefensiveSetup = true;
                     } else {
@@ -2011,8 +2085,10 @@ export function generateMoveDist(damageResults: any[], aiOptions: {[key: string]
                         isOffensiveSetup = true;
                     }
                 } else { // special
-                    if (playerMoves.some(x => x.move.category == "Special" && !getMoveIsStatus(x.move.name, x.move.bp)) &&
-                        !playerMoves.some(x => x.move.category == "Physical" && !getMoveIsStatus(x.move.name, x.move.bp))) {
+                    if (playerMoves.some(x => x.move.category == "Special" &&
+                        !getMoveIsStatus(x.move.name, x.move.bp)) &&
+                        !playerMoves.some(x => x.move.category == "Physical" &&
+                            !getMoveIsStatus(x.move.name, x.move.bp))) {
                         // console.log("is defensive setup"); // DEBUG
                         isDefensiveSetup = true;
                     } else {
@@ -2073,7 +2149,8 @@ export function generateMoveDist(damageResults: any[], aiOptions: {[key: string]
 
                 if (playerIncapacitated) { defensiveScore += 2; }
 
-                if (boostsDefAndSpDef && (moves[0].attacker.boosts.def < 2 || moves[0].attacker.boosts.spdef < 2)) {
+                if (boostsDefAndSpDef &&
+                    (moves[0].attacker.boosts.def < 2 || moves[0].attacker.boosts.spdef < 2)) {
                     defensiveScore += 2;
                 }
 
@@ -2141,7 +2218,8 @@ export function generateMoveDist(damageResults: any[], aiOptions: {[key: string]
                 if (playerIncapacitated) { score += 3; }
 
                 // aiDeadToPlayer
-                const aiDeadAfterShellSmash = getAIDeadAfterShellSmash(damageResults, playerHighestRoll);
+                const aiDeadAfterShellSmash =
+                    getAIDeadAfterShellSmash(damageResults, playerHighestRoll);
 
                 // if player cannot KO AI if Shell Smash is used this turn +2
                 if ((aiFaster && !aiDeadAfterShellSmash) || (!aiFaster && !aiDeadToPlayer)) {
@@ -2163,11 +2241,17 @@ export function generateMoveDist(damageResults: any[], aiOptions: {[key: string]
 
             // Belly Drum
             if (moveName == "Belly Drum") {
-                const sitrusRecovery = aiItem == "Sitrus Berry" ? Math.trunc(moves[0].attacker.stats.hp / 4) : 0;
-                const hpAfterBellyDrum = moves[0].attacker.originalCurHP - Math.trunc(moves[0].attacker.stats.hp / 2) + sitrusRecovery;
-                // If AI faster, it checks if its KO'd after belly drum + an attack. AI does not check belly drum failure case - HoopyFreud
-                const aiNotDeadAfterBellyDrum = aiFaster ? (playerHighestRoll < hpAfterBellyDrum) : !aiDeadToPlayer;
-                if (aiMaxedOutAttack  || moves[0].attacker.originalCurHP - Math.trunc(moves[0].attacker.stats.hp / 2) <= 0) { // useless move
+                const sitrusRecovery =
+                    aiItem == "Sitrus Berry" ? Math.trunc(moves[0].attacker.stats.hp / 4) : 0;
+                const hpAfterBellyDrum = moves[0].attacker.originalCurHP -
+                    Math.trunc(moves[0].attacker.stats.hp / 2) + sitrusRecovery;
+                // If AI faster, it checks if it's KO'd after belly drum + an attack.
+                // AI does not check belly drum failure case - HoopyFreud
+                const aiNotDeadAfterBellyDrum =
+                    aiFaster ? (playerHighestRoll < hpAfterBellyDrum) : !aiDeadToPlayer;
+                if (aiMaxedOutAttack ||
+                    moves[0].attacker.originalCurHP -
+                        Math.trunc(moves[0].attacker.stats.hp / 2) <= 0) { // useless move
                     moveStringsToAdd.push({
                         move: moveName,
                         score: -40,
@@ -2195,11 +2279,13 @@ export function generateMoveDist(damageResults: any[], aiOptions: {[key: string]
             }
 
             // Focus Energy, Laser Focus
-            // If AI has Super Luck/Sniper, holding Scope Lens, or has a high crit rate move +7, else +6
-            // I lost 2 mons to aiDeadToPlayer check here not be referenced in the docs, I should've known that was weird
+            // If AI has Super Luck/Sniper, holding Scope Lens, or has a high crit rate move +7,
+            // else +6
+            // I lost 2 mons to aiDeadToPlayer check not being referenced in the docs.
+            // I should've known that was weird
             if (moveName == "Focus Energy" || moveName == "Laser Focus") {
-                const critIncentive = move.ability == "Super Luck" || move.ability == "Sniper"
-                                        || move.item == "Scope Lens" || movesetHasHighCritRatioMove(moves);
+                const critIncentive = move.ability == "Super Luck" || move.ability == "Sniper" ||
+                    move.item == "Scope Lens" || movesetHasHighCritRatioMove(moves);
                 if ((moveName == "Focus Energy" && moves[0].field.attackerSide.isFocusEnergy) ||
                     playerAbility == "Shell Armor" || playerAbility == "Battle Armor" ||
                     aiDeadToPlayer) {
@@ -2286,8 +2372,10 @@ export function generateMoveDist(damageResults: any[], aiOptions: {[key: string]
 
             // Sun Based Recovery
             // TODO: tabled for now, needs some funky solution
-            // I'm sure we can multiply rate to figure it out, and move this above recovery moves so we can funnel these moves to normal recovery
-            let sunBasedHealingOverflow = false; // bool to flag if sun-based recovery should get handled like other healing moves
+            // I'm sure we can multiply rate to figure it out, and move this above recovery moves
+            // so we can funnel these moves to normal recovery
+            // bool to flag if sun-based recovery should get handled like other healing moves
+            let sunBasedHealingOverflow = false;
             let sunRecoveryRate = 0;
             if (isNamed(moveName, "Morning Sun", "Synthesis", "Moonlight")) {
                 if (aiHealthPercentage == 100) {
@@ -2305,7 +2393,8 @@ export function generateMoveDist(damageResults: any[], aiOptions: {[key: string]
                 } else {
                     if (weather == "Sun") {
                         // TODO: update recover percentage with actual # (1 rn)
-                        sunRecoveryRate = shouldAIRecover(moves[0].attacker, 1, playerHighestRoll, aiFaster);
+                        sunRecoveryRate =
+                            shouldAIRecover(moves[0].attacker, 1, playerHighestRoll, aiFaster);
                     }
                     if (sunRecoveryRate == 1) {
                         moveStringsToAdd.push({
@@ -2337,8 +2426,10 @@ export function generateMoveDist(damageResults: any[], aiOptions: {[key: string]
                         rate: 1
                     });
                 } else {
-                    const aiRecoverRate = shouldAIRecover(moves[0].attacker, 0.5, playerHighestRoll, aiFaster);
-                    // if sunRecoveryRate != 0, then Sun is active and shouldAIRecover returned 0.5 or 0.75
+                    const aiRecoverRate =
+                        shouldAIRecover(moves[0].attacker, 0.5, playerHighestRoll, aiFaster);
+                    // if sunRecoveryRate != 0, Sun is active and shouldAIRecover returned
+                    // 0.5 or 0.75
                     // todo: test this, but it looks good
                     let sevenRate = sunRecoveryRate != 0 ?
                                         sunRecoveryRate + ((1 - sunRecoveryRate) * aiRecoverRate):
@@ -2360,11 +2451,12 @@ export function generateMoveDist(damageResults: any[], aiOptions: {[key: string]
             // Rest
             if (moveName == "Rest") {
                 const restIncentive: number = aiItem == "Lum Berry" || aiItem == "Chesto Berry" ||
-                                                movesetHasMoves(moves, "Sleep Talk", "Snore") ||
-                                                moves[0].ability == "Shed Skin" || moves[0].ability == "Early Bird" ||
-                                                (moves[0].ability == "Hydration" && weather.includes("Rain")) ? 1 : 0;
+                    movesetHasMoves(moves, "Sleep Talk", "Snore") ||
+                    moves[0].ability == "Shed Skin" || moves[0].ability == "Early Bird" ||
+                    (moves[0].ability == "Hydration" && weather.includes("Rain")) ? 1 : 0;
 
-                const aiShouldRecover = shouldAIRecover(moves[0].attacker, 1, playerHighestRoll, aiFaster);
+                const aiShouldRecover =
+                    shouldAIRecover(moves[0].attacker, 1, playerHighestRoll, aiFaster);
 
                 moveStringsToAdd.push(...[{
                     move: moveName,
@@ -2394,7 +2486,8 @@ export function generateMoveDist(damageResults: any[], aiOptions: {[key: string]
                     });
                 } else {
                     if ((movesetHasMove(playerMoves, "Trick Room") && !trickRoomUp) ||
-                        movesetHasMove(playerMoves, "Defog") && moves[0].field.attackerSide.isAuroraVeil && aiFaster) {
+                        movesetHasMove(playerMoves, "Defog") &&
+                        moves[0].field.attackerSide.isAuroraVeil && aiFaster) {
                         moveStringsToAdd.push({
                             move: moveName,
                             score: 9,
@@ -2455,10 +2548,13 @@ export function generateMoveDist(damageResults: any[], aiOptions: {[key: string]
                 (moveName == "Mirror Coat" && playerTypes.includes("Dark"));
 
                 const playerSeesKill = playerHighestRoll >= moves[0].attacker.originalCurHP;
-                const aiSturdyAndFullHP = (aiAbility == "Sturdy" || aiItem == "Focus Sash") && aiHealthPercentage == 100;
+                const aiSturdyAndFullHP =
+                    (aiAbility == "Sturdy" || aiItem == "Focus Sash") && aiHealthPercentage == 100;
                 const correspondingMoveSplit = moveName == "Counter" ? "Physical" : "Special";
-                const playerOnlyHasMovesOfCorrespondingSplit = playerMoves.every(x => x.move.category == correspondingMoveSplit && x.move.bp > 0);
-                const playerNoMovesOfCorrespondingSplit = playerMoves.every(x => x.move.category != correspondingMoveSplit || x.move.bp == 0);
+                const playerOnlyHasMovesOfCorrespondingSplit = playerMoves.every(x =>
+                    x.move.category == correspondingMoveSplit && x.move.bp > 0);
+                const playerNoMovesOfCorrespondingSplit = playerMoves.every(x =>
+                    x.move.category != correspondingMoveSplit || x.move.bp == 0);
 
                 if ((playerSeesKill && !aiSturdyAndFullHP) ||
                     playerImmune ||
@@ -2520,14 +2616,17 @@ export function generateMoveDist(damageResults: any[], aiOptions: {[key: string]
                     });
                 } else {
                     // +8 if player has a damaging ground type move, and aiFaster
-                    const playerGroundMoveIndexes: number[] = getMoveIndexesOfType(playerMoves, "Ground");
+                    const playerGroundMoveIndexes: number[] =
+                        getMoveIndexesOfType(playerMoves, "Ground");
                     let playerHasDamagingGroundMove: boolean = false;
 
                     for (const groundMoveIndex of playerGroundMoveIndexes) {
                         // if damaging ground move
                         const groundMoveDamage = playerMoves[groundMoveIndex].damage;
                         if ((typeof groundMoveDamage === 'number' && groundMoveDamage != 0) ||
-                            (Array.isArray(groundMoveDamage) && groundMoveDamage.reduce((a: number, b: number) => a + b, 0) > 0)) {
+                            (Array.isArray(groundMoveDamage) &&
+                                groundMoveDamage.reduce(
+                                    (a: number, b: number) => a + b, 0) > 0)) {
                             playerHasDamagingGroundMove = true;
                             break;
                         }
@@ -2623,7 +2722,8 @@ export function generateMoveDist(damageResults: any[], aiOptions: {[key: string]
 
             // Per Grintoul and Berry, Smack Down/Thousand Arrows get +6 if it can ground you
             var playerCanBeGrounded = playerTypes.includes("Flying") || playerAbility == "Levitate";
-            if (isNamed(moveName, "Smack Down", "Thousand Arrows") && playerCanBeGrounded && !playerGrounded) {
+            if (isNamed(moveName, "Smack Down", "Thousand Arrows") &&
+                playerCanBeGrounded && !playerGrounded) {
                 moveStringsToAdd.push({
                     move: moveName,
                     score: 6,

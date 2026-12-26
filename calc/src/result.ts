@@ -68,7 +68,8 @@ export class Result {
 
   damageRolls() {
     let returnVal: number[] = [];
-    typeof this.damage === 'number' ? returnVal = [this.damage] : returnVal = this.damage as number[];
+    typeof this.damage === 'number' ?
+      returnVal = [this.damage] : returnVal = this.damage as number[];
     return returnVal; // it'll be fineeeee
   }
 

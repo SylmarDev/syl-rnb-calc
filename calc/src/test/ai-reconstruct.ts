@@ -60,7 +60,10 @@ export function buildDamageResults(caze: CorpusCase): [any[], any[]] {
   let aiResults: any[] = [];
   inGen(8, g => {
     const aiMoves = caze.attacker.moves.map(
-      name => g.Move(name, {ability: caze.attacker.ability || undefined, item: caze.attacker.item || undefined})
+      name => g.Move(name, {
+        ability: caze.attacker.ability || undefined,
+        item: caze.attacker.item || undefined,
+      })
     );
     const playerMoves = caze.defender.moves.map(
       name => g.Move(

@@ -384,13 +384,15 @@ export function calculateSMSSSV(
   }
 
   if (move.named("Super Fang", 'Nature\'s Madness')) {
-    const lostHP = field.defenderSide.isProtected ? 0 : Math.max(Math.floor(defender.curHP() / 2), 1);
+    const lostHP = field.defenderSide.isProtected ?
+      0 : Math.max(Math.floor(defender.curHP() / 2), 1);
     result.damage = lostHP;
     return result;
   }
 
   if (move.named('Endeavor')) {
-    const lostHP = field.defenderSide.isProtected ? 0 : Math.max(defender.curHP() - attacker.curHP(), 0);
+    const lostHP = field.defenderSide.isProtected ?
+      0 : Math.max(defender.curHP() - attacker.curHP(), 0);
     result.damage = lostHP;
     return result;
   }
@@ -1267,7 +1269,8 @@ export function calculateAtModsSMSSSV(
   } else if (!move.isZ && !move.isMax &&
     ((attacker.hasItem('Choice Band') && move.category === 'Physical') ||
       (attacker.hasItem('Choice Specs') && move.category === 'Special') ||
-      attacker.hasItem("Soul Dew") && move.category === 'Special' && attacker.named('Latios', 'Latias', 'Latios-Mega', 'Latias-Mega'))
+      attacker.hasItem("Soul Dew") && move.category === 'Special' &&
+        attacker.named('Latios', 'Latias', 'Latios-Mega', 'Latias-Mega'))
   ) {
     atMods.push(6144);
     desc.attackerItem = attacker.item;
@@ -1402,7 +1405,8 @@ export function calculateDfModsSMSSSV(
 
   if ((defender.hasItem('Eviolite') && gen.species.get(toID(defender.name))?.nfe) ||
       (!hitsPhysical && defender.hasItem('Assault Vest') )||
-      (defender.hasItem("Soul Dew") && move.category === 'Special' && defender.named('Latios', 'Latias', 'Latios-Mega', 'Latias-Mega'))) {
+      (defender.hasItem("Soul Dew") && move.category === 'Special' &&
+        defender.named('Latios', 'Latias', 'Latios-Mega', 'Latias-Mega'))) {
     dfMods.push(6144);
     desc.defenderItem = defender.item;
   } else if (
@@ -1469,7 +1473,8 @@ export function calculateFinalModsSMSSSV(
     desc.defenderAbility = defender.ability;
   }
 
-  if (defender.hasAbility('Fluffy') && move.flags.contact && !attacker.hasAbility('Long Reach') && !attacker.hasItem('Protective Pads')) {
+  if (defender.hasAbility('Fluffy') && move.flags.contact &&
+    !attacker.hasAbility('Long Reach') && !attacker.hasItem('Protective Pads')) {
     finalMods.push(2048);
     desc.defenderAbility = defender.ability;
   } else if (
